@@ -1,0 +1,13 @@
+# devkit sample: the errors of one morning
+2026-01-05 09:00:01 INFO api request served in 12 ms
+2026-01-05 09:00:02 ERROR billing payment gateway timed out after 30 s
+2026-01-05 09:00:03 ERROR api upstream returned 502
+
+2026-01-05 09:00:04 WARN worker queue has 120 jobs
+2026-01-05 09:00:05 error auth lower-case level is not a level
+2026-01-05 09:00:06 ERROR api upstream returned 503
+2026-01-05 09:00:07 TRACE cron unknown level, so cron is not a service here
+2026-01-05 09:00:08 ERROR worker job 88 failed
+2026-01-05 09:00:09 ERROR
+    2026-01-05 09:00:10 ERROR api retry  2 failed
+2026-01-05 09:00:11 INFO billing invoice 2041 paid

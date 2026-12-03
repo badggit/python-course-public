@@ -1,0 +1,4 @@
+# Address of the course site that receives check results.
+# Empty means no server: results stay in the local queue.
+# PYCOURSE_API_ORIGIN, when set, overrides this value.
+api_origin = "https://smart-python-course.vercel.app"

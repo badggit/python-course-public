@@ -1,0 +1,23 @@
+[
+  {
+    "name": "all-levels",
+    "arguments": {
+      "text": "2026-01-05 09:00:01 INFO api request served in 12 ms\n2026-01-05 09:00:02 DEBUG cache lookup for key user-7\n2026-01-05 09:00:03 WARN billing retry 1 of 3\n2026-01-05 09:00:04 ERROR billing upstream timeout\r\n2026-01-05 09:00:05 INFO auth token issued\n2026-01-05 09:00:06 ERROR api handler crashed\n"
+    },
+    "expect": { "json": { "DEBUG": 1, "INFO": 2, "WARN": 1, "ERROR": 2 } }
+  },
+  {
+    "name": "errors-missing",
+    "arguments": {
+      "text": "2026-01-06 10:00:00 INFO search index rebuilt\n2026-01-06 10:00:01 WARN search slow query in 900 ms\n2026-01-06 10:00:02 DEBUG search shard 3 ready\n2026-01-06 10:00:03 INFO search ready\n"
+    },
+    "expect": { "json": { "DEBUG": 1, "INFO": 2, "WARN": 1, "ERROR": 0 } }
+  },
+  {
+    "name": "blank-and-malformed",
+    "arguments": {
+      "text": "\n   \n# ignored ERROR api message\n# 2026-01-07 11:00:00 ERROR api commented out\n2026-01-07 11:00:01 info api lower-case level\n2026-01-07 11:00:02 WARNING api unknown level\n2026-01-07 11:00:03 ERROR api\nnot a log line at all\n"
+    },
+    "expect": { "json": { "DEBUG": 0, "INFO": 0, "WARN": 0, "ERROR": 0 } }
+  }
+]

@@ -1,0 +1,1110 @@
+{
+  "format": 1,
+  "kitVersion": "0.1.0",
+  "modules": [
+    {
+      "id": "start-and-tools",
+      "boss": "boss-log-levels",
+      "exercises": [
+        "log-first-line",
+        "fix-the-traceback",
+        "boss-log-levels"
+      ]
+    },
+    {
+      "id": "values-and-collections",
+      "boss": "boss-log-summary",
+      "exercises": [
+        "latency-buckets",
+        "boss-log-summary"
+      ]
+    },
+    {
+      "id": "functions-and-iteration",
+      "boss": "boss-log-pipeline",
+      "exercises": [
+        "fresh-default-list",
+        "boss-log-pipeline"
+      ]
+    },
+    {
+      "id": "modules-and-environments",
+      "boss": "boss-devkit-package",
+      "exercises": [
+        "main-guard",
+        "boss-devkit-package"
+      ]
+    },
+    {
+      "id": "files-errors-cli",
+      "boss": "boss-devkit-cli",
+      "exercises": [
+        "config-errors",
+        "boss-devkit-cli"
+      ]
+    },
+    {
+      "id": "classes-and-data",
+      "boss": "boss-repo-models",
+      "exercises": [
+        "version-ordering",
+        "boss-repo-models"
+      ]
+    },
+    {
+      "id": "types-and-quality",
+      "boss": "boss-typed-devkit",
+      "exercises": [
+        "generic-first",
+        "boss-typed-devkit"
+      ]
+    },
+    {
+      "id": "data-and-network",
+      "boss": "boss-api-client",
+      "exercises": [
+        "utc-timestamps",
+        "boss-api-client"
+      ]
+    },
+    {
+      "id": "async-vs-promise",
+      "boss": "boss-async-fetch",
+      "exercises": [
+        "gather-results",
+        "boss-async-fetch"
+      ]
+    },
+    {
+      "id": "advanced-techniques",
+      "boss": "boss-devkit-helpers",
+      "exercises": [
+        "match-commands",
+        "boss-devkit-helpers"
+      ]
+    },
+    {
+      "id": "metaprogramming",
+      "boss": "boss-tool-registry",
+      "exercises": [
+        "typed-fields",
+        "boss-tool-registry"
+      ]
+    },
+    {
+      "id": "mcp-servers",
+      "boss": "boss-mcp-tools",
+      "exercises": [
+        "stderr-logging",
+        "boss-mcp-tools"
+      ]
+    },
+    {
+      "id": "toolkit-finale",
+      "boss": "boss-devkit-final",
+      "exercises": [
+        "read-entry-points",
+        "boss-devkit-final"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "log-first-line",
+      "module": "start-and-tools",
+      "kind": "pytest",
+      "dir": "course/start-and-tools/log-first-line",
+      "workdir": "log-first-line",
+      "boss": false,
+      "hasScaffold": false,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Первая строка лога",
+        "en": "The first log line",
+        "fi": "Lokin ensimmäinen rivi"
+      },
+      "hints": {
+        "ru": [
+          "Режь текст через text.split(\"\\n\"), как в мини-редакторе первого урока: так строка кончается только на \\n, а \\r от CRLF уберёт strip().",
+          "Пустая строка ложна. После strip() строка из одних пробелов и табуляций становится пустой, и условие if её пропустит.",
+          "Если цикл прошёл все строки и ничего не вернул, функция должна вернуть пустую строку, а не None."
+        ],
+        "en": [
+          "Cut the text with text.split(\"\\n\"), as in the mini-editor of the first lesson: then a line ends only at \\n, and strip() removes the \\r of CRLF.",
+          "An empty string is falsy. After strip() a line of only spaces and tabs becomes empty, and the if condition skips it.",
+          "If the loop went through all lines and returned nothing, the function must return an empty string, not None."
+        ],
+        "fi": [
+          "Pilko teksti kutsulla text.split(\"\\n\"), kuten ensimmäisen oppitunnin minieditorissa: silloin rivi päättyy vain merkkiin \\n, ja CRLF:n \\r-merkin poistaa strip().",
+          "Tyhjä merkkijono on epätosi. Kutsun strip() jälkeen pelkistä välilyönneistä ja sarkaimista koostuva rivi muuttuu tyhjäksi, ja if-ehto ohittaa sen.",
+          "Jos silmukka kävi läpi kaikki rivit eikä palauttanut mitään, funktion pitää palauttaa tyhjä merkkijono eikä None."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "fix-the-traceback",
+      "module": "start-and-tools",
+      "kind": "pytest",
+      "dir": "course/start-and-tools/fix-the-traceback",
+      "workdir": "fix-the-traceback",
+      "boss": false,
+      "hasScaffold": false,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Почини трассировку",
+        "en": "Fix the traceback",
+        "fi": "Korjaa jäljitys"
+      },
+      "hints": {
+        "ru": [
+          "В выводе check найди строку со знаком > (ниже указано solution.py:3) и строку с E под ней: TypeError говорит, что строку и int нельзя сложить через +. Python сам число в текст не превращает, в отличие от JS.",
+          "f-строка превращает число в текст сама: подставь level и count в фигурных скобках.",
+          "После починки падения посмотри на тест с count == 1: там нужно слово line, а не lines. Для выбора слова хватит условного выражения A if условие else B."
+        ],
+        "en": [
+          "In the output of check find the line with the sign > (below it says solution.py:3) and the line with E under it: TypeError says that a string and an int cannot be added with +. Python does not turn a number into text by itself, unlike JS.",
+          "An f-string turns a number into text by itself: put level and count in curly braces.",
+          "After fixing the crash, look at the test with count == 1: it needs the word line, not lines. To choose the word, a conditional expression A if condition else B is enough."
+        ],
+        "fi": [
+          "Etsi check-komennon tulosteesta rivi, jossa on merkki > (alempana lukee solution.py:3), ja sen alla oleva rivi, jossa on E: TypeError kertoo, että merkkijonoa ja int-lukua ei voi laskea yhteen operaattorilla +. Python ei muuta lukua tekstiksi itsestään, toisin kuin JS.",
+          "f-merkkijono muuttaa luvun tekstiksi itsestään: sijoita level ja count aaltosulkeisiin.",
+          "Kun kaatuminen on korjattu, katso testiä, jossa count == 1: siinä tarvitaan sana line eikä lines. Sanan valintaan riittää ehtolauseke A if ehto else B."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "boss-log-levels",
+      "module": "start-and-tools",
+      "kind": "pytest",
+      "dir": "course/start-and-tools/boss-log-levels",
+      "workdir": "devkit",
+      "boss": true,
+      "hasScaffold": true,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Счётчик уровней лога",
+        "en": "Log level counter",
+        "fi": "Lokitasojen laskuri"
+      },
+      "hints": {
+        "ru": [
+          "Сначала отбрось комментарии: строка, у которой line.strip() начинается с #, не запись, даже если в ней 5 частей и известный уровень на третьем месте (# ignored ERROR api message). Остальное удобно резать так: line.strip().split(maxsplit=4). Запись - это ровно 5 частей, уровень - третья из них, а сообщение со всеми пробелами остаётся в пятой.",
+          "Ленивое заполнение вроде counts.get(level, 0) + 1 оставит без ключа уровень без записей, в JS с Map то же самое. Разница в чтении: в Node counts.get(\"WARN\") вернёт undefined, а в Python counts[\"WARN\"] без ключа бросит KeyError. Заведи все четыре ключа сразу со значением 0, например через dict.fromkeys, тогда и порядок ключей будет нужный.",
+          "Строки, которые начинаются с #, уровни в другом регистре (info, Error) и чужие имена (WARNING, TRACE) - не записи. Их не надо считать отдельно, их просто пропускаешь."
+        ],
+        "en": [
+          "First drop the comments: a line whose line.strip() starts with # is not an entry, even if it has 5 parts and a known level in the third place (# ignored ERROR api message). The rest is easy to split like this: line.strip().split(maxsplit=4). An entry is exactly 5 parts, the level is the third of them, and the message with all its spaces stays in the fifth.",
+          "If you add keys only as you encounter levels, as in counts.get(level, 0) + 1, a level with no entries will have no key, and in JS with Map it is the same. The difference is in reading: in Node counts.get(\"WARN\") returns undefined, while in Python counts[\"WARN\"] without the key raises KeyError. Create all four keys at once with the value 0, for example with dict.fromkeys, and the key order will be the one you need.",
+          "Lines that start with #, levels in another case (info, Error) and unknown level names (WARNING, TRACE) are not entries. You do not count them separately, you just skip them."
+        ],
+        "fi": [
+          "Pudota ensin kommentit pois: rivi, jonka line.strip() alkaa merkillä #, ei ole merkintä, vaikka siinä olisi 5 osaa ja tunnettu taso kolmannella paikalla (# ignored ERROR api message). Loput on kätevä pilkkoa näin: line.strip().split(maxsplit=4). Merkintä on tasan 5 osaa, taso on niistä kolmas, ja viesti kaikkine välilyönteineen jää viidenteen.",
+          "Laiska täyttö tyyliin counts.get(level, 0) + 1 jättää tason, jolla ei ole merkintöjä, ilman avainta, ja JS:ssä Map-rakenteella käy samoin. Ero on lukemisessa: Nodessa counts.get(\"WARN\") palauttaa undefined, mutta Pythonissa counts[\"WARN\"] ilman avainta nostaa KeyError-poikkeuksen. Luo kaikki neljä avainta heti arvolla 0, esimerkiksi dict.fromkeys-metodilla, niin myös avainten järjestys on oikea.",
+          "Rivit, jotka alkavat merkillä #, toisella kirjainkoolla kirjoitetut tasot (info, Error) ja vieraat nimet (WARNING, TRACE) eivät ole merkintöjä. Sinun ei tarvitse laskea niitä erikseen, ohita ne vain."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "latency-buckets",
+      "module": "values-and-collections",
+      "kind": "pytest",
+      "dir": "course/values-and-collections/latency-buckets",
+      "workdir": "latency-buckets",
+      "boss": false,
+      "hasScaffold": false,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Корзины задержек",
+        "en": "Latency buckets",
+        "fi": "Viivelokerot"
+      },
+      "hints": {
+        "ru": [
+          "Номер корзины - ms // size, как в мини-редакторе урока про деление. round(ms / size) округляет к ближайшему целому, а ровно половину - к чётному: при size = 100 он отправит 99 мс в корзину 1, а 150 мс - в корзину 2.",
+          "Счётчик в словаре: вспомни, как get со вторым аргументом даёт начальное значение для корзины, которой ещё нет."
+        ],
+        "en": [
+          "The bucket number is ms // size, as in the mini-editor of the lesson on division. round(ms / size) rounds to the nearest integer, and an exact half to the even one: with size = 100 it sends 99 ms to bucket 1, and 150 ms to bucket 2.",
+          "A counter in a dictionary: recall how get with a second argument gives a starting value for a bucket that is not there yet."
+        ],
+        "fi": [
+          "Lokeron numero on ms // size, kuten jakolaskua käsittelevän oppitunnin minieditorissa. round(ms / size) pyöristää lähimpään kokonaislukuun ja tasan puolikkaan parilliseen: kun size = 100, se vie 99 ms lokeroon 1 ja 150 ms lokeroon 2.",
+          "Laskuri sanakirjassa: muistele, miten get toisen argumentin kanssa antaa alkuarvon lokerolle, jota ei vielä ole."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "boss-log-summary",
+      "module": "values-and-collections",
+      "kind": "pytest",
+      "dir": "course/values-and-collections/boss-log-summary",
+      "workdir": "devkit",
+      "boss": true,
+      "hasScaffold": true,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Сводка лога по сервисам",
+        "en": "Log summary by service",
+        "fi": "Lokin yhteenveto palveluittain"
+      },
+      "hints": {
+        "ru": [
+          "Сначала сделай parse_line: line.strip(), пропуск строк, которые после strip начинаются с #, затем split(maxsplit=4). Пять частей и известный уровень - запись, иначе None. Отметку времени склей из даты и времени через один пробел, а count_levels и summarize_by_service пусть разбирают строки только через parse_line.",
+          "dict.fromkeys(services, dict.fromkeys(levels, 0)) выглядит как готовая таблица нулей, но второй аргумент вычисляется один раз: у всех сервисов один и тот же внутренний словарь, и +1 для одного сервиса виден у всех. Каждому сервису нужен свой новый словарь. Проверить их можно сравнением: два отдельно собранных словаря с одинаковыми счётчиками в Python равны по ==, а два отдельных объекта в JS под === дают false. Общий ли это объект, в Python покажет is.",
+          "Порядок ключей dict - порядок вставки. Считай за один проход: при первой записи сервиса создай для него новый словарь dict.fromkeys(levels, 0), а в конце собери сводку заново по sorted(...) от её ключей, чтобы сервисы шли по алфавиту."
+        ],
+        "en": [
+          "Start with parse_line: line.strip(), skipping lines that start with # after strip, then split(maxsplit=4). Five parts and a known level make an entry, otherwise None. Join the timestamp from the date and the time with one space, and let count_levels and summarize_by_service parse lines only through parse_line.",
+          "dict.fromkeys(services, dict.fromkeys(levels, 0)) looks like a ready table of zeros, but the second argument is evaluated once: all services share one and the same inner dictionary, and +1 for one service is visible in all of them. Each service needs its own new dictionary. You can check them by comparison: two dictionaries built separately with the same counters are equal by == in Python, while two separate objects in JS give false under ===. In Python, is shows whether it is a shared object.",
+          "The order of dict keys is the insertion order. Count in one pass: on the first entry of a service create a new dictionary dict.fromkeys(levels, 0) for it, and at the end build the summary again by sorted(...) of its keys, so that the services go in alphabetical order."
+        ],
+        "fi": [
+          "Tee ensin parse_line: line.strip(), niiden rivien ohitus, jotka alkavat strip-kutsun jälkeen #-merkillä, ja sitten split(maxsplit=4). Viisi osaa ja tunnettu taso ovat merkintä, muuten None. Liitä aikaleima päivämäärästä ja kellonajasta yhdellä välilyönnillä, ja anna count_levels- ja summarize_by_service-funktioiden jäsentää rivit vain parse_line-funktion kautta.",
+          "dict.fromkeys(services, dict.fromkeys(levels, 0)) näyttää valmiilta nollataulukolta, mutta toinen argumentti lasketaan kerran: kaikilla palveluilla on yksi ja sama sisempi sanakirja, ja yhden palvelun +1 näkyy kaikilla. Jokainen palvelu tarvitsee oman uuden sanakirjan. Ne voi tarkistaa vertailemalla: kaksi erikseen koottua sanakirjaa, joissa on samat laskurit, ovat Pythonissa yhtä suuret ==-vertailussa, kun taas JS:ssä kaksi erillistä oliota antavat ===-vertailussa false. Onko kyse jaetusta oliosta, sen Pythonissa näyttää is.",
+          "dict-avainten järjestys on lisäysjärjestys. Laske yhdellä läpikäynnillä: kun palvelun ensimmäinen merkintä tulee vastaan, luo sille uusi sanakirja dict.fromkeys(levels, 0), ja kokoa lopuksi yhteenveto uudelleen sen avaimista otetun sorted(...)-tuloksen mukaan, jotta palvelut ovat aakkosjärjestyksessä."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "fresh-default-list",
+      "module": "functions-and-iteration",
+      "kind": "pytest",
+      "dir": "course/functions-and-iteration/fresh-default-list",
+      "workdir": "fresh-default-list",
+      "boss": false,
+      "hasScaffold": false,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Новый список по умолчанию",
+        "en": "A new default list",
+        "fi": "Uusi oletuslista"
+      },
+      "hints": {
+        "ru": [
+          "Значение по умолчанию вычисляется один раз при выполнении def. Поставь по умолчанию None, а пустой список создай в теле функции: тело выполняется при каждом вызове.",
+          "Проверяй именно tags is None. Пустой список ложен, поэтому tags = tags or [] подменит пустой список, который передал вызывающий код, новым объектом."
+        ],
+        "en": [
+          "A default value is evaluated once when def runs. Set None as the default, and create the empty list in the body of the function: the body runs on every call.",
+          "Check exactly tags is None. An empty list is falsy, so tags = tags or [] replaces the empty list passed by the calling code with a new object."
+        ],
+        "fi": [
+          "Oletusarvo lasketaan kerran, kun def suoritetaan. Aseta oletusarvoksi None ja luo tyhjä lista funktion rungossa: runko suoritetaan jokaisessa kutsussa.",
+          "Tarkista nimenomaan tags is None. Tyhjä lista on epätosi, joten tags = tags or [] korvaa kutsuvan koodin antaman tyhjän listan uudella oliolla."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "boss-log-pipeline",
+      "module": "functions-and-iteration",
+      "kind": "pytest",
+      "dir": "course/functions-and-iteration/boss-log-pipeline",
+      "workdir": "devkit",
+      "boss": true,
+      "hasScaffold": true,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Конвейер записей лога",
+        "en": "Log entry pipeline",
+        "fi": "Lokimerkintöjen putki"
+      },
+      "hints": {
+        "ru": [
+          "iter_records - это обычный def с yield внутри цикла for line in lines: разбери строку через parse_line и отдай запись, если она не None. Не собирай список и не вызывай list(lines): генератор читает следующую строку, только когда у него просят следующую запись. filter_records устроен так же, а звёздочка * в списке параметров делает levels и service только именованными.",
+          "Пустая коллекция уровней - это фильтр, который не пропускает ничего, а None - отсутствие фильтра. В JS пустой массив истинен, и if (levels) отличает [] от null. В Python пустые list, set и tuple ложны, поэтому if levels: склеит пустой фильтр с None. Сравнивай с None явно.",
+          "sorted с reverse=True разворачивает весь ключ, поэтому при равном числе записей имена сервисов пойдут от Z к A. Нужен ключ, в котором убывает только число, а имя растёт: число со знаком минус и имя в одном кортеже. Проверку limit < 1 делай до подсчёта."
+        ],
+        "en": [
+          "iter_records is a regular def with yield inside the loop for line in lines: parse the line with parse_line and yield the entry if it is not None. Do not collect a list and do not call list(lines): the generator reads the next line only when it is asked for the next entry. filter_records works the same way, and the star * in the parameter list makes levels and service keyword-only.",
+          "An empty collection of levels is a filter that lets nothing through, and None is the absence of a filter. In JS an empty array is truthy, and if (levels) tells [] from null. In Python empty list, set and tuple are falsy, so if levels: lumps the empty filter together with None. Compare with None explicitly.",
+          "sorted with reverse=True reverses the whole key, so with an equal number of entries the service names go from Z to A. You need a key in which only the number goes down and the name goes up: the number with a minus sign and the name in one tuple. Do the check limit < 1 before counting."
+        ],
+        "fi": [
+          "iter_records on tavallinen def, jossa on silmukka for line in lines: ja sen rungossa yield. Jäsennä rivi funktiolla parse_line ja anna merkintä, jos se ei ole None. Älä kokoa listaa äläkä kutsu list(lines): generaattori lukee seuraavan rivin vasta, kun siltä pyydetään seuraavaa merkintää. filter_records toimii samoin, ja tähti * parametriluettelossa tekee parametreista levels ja service vain nimettyinä annettavia.",
+          "Tyhjä tasojen kokoelma on suodatin, joka ei päästä läpi mitään, ja None tarkoittaa, ettei suodatinta ole. JS:ssä tyhjä taulukko on tosi, ja if (levels) erottaa arvon [] arvosta null. Pythonissa tyhjät list, set ja tuple ovat epätosia, joten if levels: niputtaa tyhjän suodattimen yhteen None-arvon kanssa. Vertaa arvoon None suoraan.",
+          "Kun sorted saa argumentin reverse=True, koko avaimen mukainen järjestys kääntyy, joten kun merkintöjä on yhtä monta, palvelujen nimet menevät Z:sta A:han. Tarvitset avaimen, jossa vain luku laskee ja nimi nousee: miinusmerkkinen luku ja nimi samassa monikossa. Tee tarkistus limit < 1 ennen laskemista."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "main-guard",
+      "module": "modules-and-environments",
+      "kind": "pytest",
+      "dir": "course/modules-and-environments/main-guard",
+      "workdir": "main-guard",
+      "boss": false,
+      "hasScaffold": false,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Блок __main__",
+        "en": "The __main__ block",
+        "fi": "Lohko __main__"
+      },
+      "hints": {
+        "ru": [
+          "Всё, что стоит на верхнем уровне файла, выполняется и при импорте. Перенеси print(greeting(...)) в функцию main() и вызывай её только внутри блока if __name__ == \"__main__\": в конце файла.",
+          "При запуске python -m greet api список sys.argv - это путь к greet.py и \"api\", поэтому имя лежит в sys.argv[1], а не в sys.argv[2], как в process.argv у Node."
+        ],
+        "en": [
+          "Everything at the top level of a file also runs on import. Move print(greeting(...)) into a function main() and call it only inside the block if __name__ == \"__main__\": at the end of the file.",
+          "When you run python -m greet api, the list sys.argv is the path to greet.py and \"api\", so the name is in sys.argv[1], not in sys.argv[2] as in process.argv of Node."
+        ],
+        "fi": [
+          "Kaikki tiedoston ylimmällä tasolla oleva suoritetaan myös tuonnissa. Siirrä print(greeting(...)) funktioon main() ja kutsu sitä vain lohkon if __name__ == \"__main__\": sisällä tiedoston lopussa.",
+          "Kun ajat komennon python -m greet api, lista sys.argv sisältää polun tiedostoon greet.py ja merkkijonon \"api\", joten nimi on kohdassa sys.argv[1] eikä kohdassa sys.argv[2] kuten Noden listassa process.argv."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "boss-devkit-package",
+      "module": "modules-and-environments",
+      "kind": "pytest",
+      "dir": "course/modules-and-environments/boss-devkit-package",
+      "workdir": "devkit",
+      "boss": true,
+      "hasScaffold": true,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Пакет devkit",
+        "en": "The devkit package",
+        "fi": "Paketti devkit"
+      },
+      "hints": {
+        "ru": [
+          "В этом упражнении devkit - обычный пакет: папка devkit/ с файлом __init__.py. Перенеси LEVELS и все функции из logtools.py в devkit/logs.py без изменений, а в logtools.py оставь только строки вида from devkit.logs import count_levels as count_levels. Тесты прошлых шагов загружают logtools.py и через эти строки получают функции пакета. from ... import ничего не копирует: имя в logtools.py указывает на тот же объект, что и в devkit.logs, поэтому изменение общего изменяемого объекта видно через оба имени. Отличие от export { countLevels } from './devkit/logs.js' в JS в другом: это не живая привязка. Если devkit.logs потом переприсвоит имя, logtools.py так и будет указывать на старый объект.",
+          "python -m devkit запускает файл devkit/__main__.py как главный модуль, поэтому в его конце нужен блок if __name__ == \"__main__\": main(). Без него файл только объявит функцию и молча завершится с кодом 0. Ошибку использования печатай через print(..., file=sys.stderr) и завершай через raise SystemExit(2).",
+          "Посмотри на sys.argv при запуске python -m devkit levels FILE: это список из трёх строк, путь к __main__.py, \"levels\" и FILE. В Node process.argv начинается с пути к node и пути к скрипту, а в Python отдельного элемента для интерпретатора нет, поэтому индекс FILE на единицу меньше, чем в Node."
+        ],
+        "en": [
+          "In this exercise devkit is a regular package: the folder devkit/ with the file __init__.py. Move LEVELS and all functions from logtools.py into devkit/logs.py without changes, and leave in logtools.py only lines like from devkit.logs import count_levels as count_levels. The tests of the previous steps load logtools.py and get the functions of the package through these lines. from ... import copies nothing: the name in logtools.py points to the same object as in devkit.logs, so a change of a shared mutable object is visible through both names. The difference from export { countLevels } from './devkit/logs.js' in JS is elsewhere: it is not a live binding. If devkit.logs later reassigns the name, logtools.py keeps pointing to the old object.",
+          "python -m devkit runs the file devkit/__main__.py as the main module, so it needs the block if __name__ == \"__main__\": main() at its end. Without it the file only defines the function and silently exits with code 0. Print a usage error with print(..., file=sys.stderr) and exit with raise SystemExit(2).",
+          "Look at sys.argv when you run python -m devkit levels FILE: it is a list of three strings, the path to __main__.py, \"levels\" and FILE. In Node process.argv starts with the path to node and the path to the script, and in Python there is no separate element for the interpreter, so the index of FILE is one less than in Node."
+        ],
+        "fi": [
+          "Tässä harjoituksessa devkit on tavallinen paketti: kansio devkit/, jossa on tiedosto __init__.py. Siirrä LEVELS ja kaikki funktiot tiedostosta logtools.py tiedostoon devkit/logs.py muuttamatta, ja jätä tiedostoon logtools.py vain rivejä kuten from devkit.logs import count_levels as count_levels. Edellisten vaiheiden testit lataavat tiedoston logtools.py ja saavat paketin funktiot näiden rivien kautta. from ... import ei kopioi mitään: tiedostoon logtools.py tuotu nimi viittaa samaan olioon kuin vastaava nimi moduulissa devkit.logs, joten yhteisen muuttuvan olion muutos näkyy molempien nimien kautta. Ero JS:n lauseeseen export { countLevels } from './devkit/logs.js' on muualla: tämä ei ole elävä sidos. Jos devkit.logs myöhemmin sitoo nimen toiseen olioon, logtools.py osoittaa yhä vanhaan olioon.",
+          "python -m devkit ajaa tiedoston devkit/__main__.py päämoduulina, joten sen loppuun tarvitaan lohko if __name__ == \"__main__\": main(). Ilman sitä tiedosto vain määrittelee funktion ja päättyy hiljaa koodilla 0. Tulosta käyttövirhe kutsulla print(..., file=sys.stderr) ja lopeta lauseella raise SystemExit(2).",
+          "Katso listaa sys.argv, kun ajat komennon python -m devkit levels FILE: se on kolmen merkkijonon lista, polku tiedostoon __main__.py, \"levels\" ja FILE. Nodessa process.argv alkaa noden polulla ja skriptin polulla, mutta Pythonissa tulkille ei ole omaa alkiota, joten argumentin FILE indeksi on yhtä pienempi kuin Nodessa."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "config-errors",
+      "module": "files-errors-cli",
+      "kind": "pytest",
+      "dir": "course/files-errors-cli/config-errors",
+      "workdir": "config-errors",
+      "boss": false,
+      "hasScaffold": false,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Ошибки конфига",
+        "en": "Config errors",
+        "fi": "Asetusvirheet"
+      },
+      "hints": {
+        "ru": [
+          "Прочитай файл через Path(path).read_text(encoding=\"utf-8\") внутри try и лови OSError: FileNotFoundError и другие ошибки файлов - его подклассы. Байт вроде 0xff, которого нет в UTF-8, даёт UnicodeDecodeError, а путь с нулевым символом - ValueError. Оба не OSError, но UnicodeDecodeError - подкласс ValueError, поэтому хватит строки except (OSError, ValueError) as error:. Внутри except бросай raise ConfigError(...) from error.",
+          "Режь текст через text.split(\"\\n\") и очищай каждую строку strip(): так уйдут пробелы по краям. CRLF read_text() в текстовом режиме уже превратил в \\n. line.startswith(\"port=\") находит строку с портом, а line.removeprefix(\"port=\") отрезает начало.",
+          "int(\"80a\") бросает ValueError: оберни int(...) в свой try и превращай ValueError в ConfigError. Если цикл прошёл все строки и ничего не вернул, порта нет: после цикла нужен raise ConfigError(...), а не return 0."
+        ],
+        "en": [
+          "Read the file with Path(path).read_text(encoding=\"utf-8\") inside try and catch OSError: FileNotFoundError and other file errors are its subclasses. A byte such as 0xff, which does not exist in UTF-8, gives UnicodeDecodeError, and a path with a null character gives ValueError. Neither is an OSError, but UnicodeDecodeError is a subclass of ValueError, so the line except (OSError, ValueError) as error: is enough. Inside except raise ConfigError(...) from error.",
+          "Cut the text with text.split(\"\\n\") and clean each line with strip(): this removes the whitespace at both ends. read_text() in text mode has already turned CRLF into \\n. line.startswith(\"port=\") finds the port line, and line.removeprefix(\"port=\") cuts off the beginning.",
+          "int(\"80a\") raises ValueError: wrap int(...) in its own try and turn ValueError into ConfigError. If the loop went through all lines and returned nothing, there is no port: after the loop you need raise ConfigError(...), not return 0."
+        ],
+        "fi": [
+          "Lue tiedosto kutsulla Path(path).read_text(encoding=\"utf-8\") try-lohkon sisällä ja nappaa OSError: FileNotFoundError ja muut tiedostovirheet ovat sen aliluokkia. Tavu kuten 0xff, jota ei ole UTF-8:ssa, antaa UnicodeDecodeError-poikkeuksen, ja polku, jossa on nollamerkki, antaa ValueError-poikkeuksen. Kumpikaan ei ole OSError, mutta UnicodeDecodeError on ValueError-luokan aliluokka, joten rivi except (OSError, ValueError) as error: riittää. Nosta except-lohkon sisällä raise ConfigError(...) from error.",
+          "Pilko teksti kutsulla text.split(\"\\n\") ja siivoa jokainen rivi strip()-kutsulla: näin tyhjämerkit lähtevät rivin molemmista päistä. read_text() tekstitilassa on jo muuttanut CRLF-rivinvaihdot muotoon \\n. line.startswith(\"port=\") löytää porttirivin, ja line.removeprefix(\"port=\") leikkaa alun pois.",
+          "int(\"80a\") nostaa ValueError-poikkeuksen: kääri int(...) omaan try-lohkoonsa ja muuta ValueError muotoon ConfigError. Jos silmukka kävi kaikki rivit läpi eikä palauttanut mitään, porttia ei ole: silmukan jälkeen tarvitaan raise ConfigError(...), ei return 0."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "boss-devkit-cli",
+      "module": "files-errors-cli",
+      "kind": "pytest",
+      "dir": "course/files-errors-cli/boss-devkit-cli",
+      "workdir": "devkit",
+      "boss": true,
+      "hasScaffold": true,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Командная строка devkit",
+        "en": "The devkit command line",
+        "fi": "Devkitin komentorivi"
+      },
+      "hints": {
+        "ru": [
+          "UnicodeDecodeError - подкласс ValueError, а не OSError, поэтому except OSError не поймает файл с битыми байтами: перечисли оба класса в одном except (OSError, UnicodeDecodeError) as error. Новую ошибку бросай через raise DevkitError(...) from error. Это аналог new Error(message, { cause: err }) в JS: исходная ошибка лежит в __cause__, и трассировка покажет обе. Разница без from: raise RuntimeError(\"read failed\") внутри except OSError всё равно сохранит обработанную ошибку, Python сам кладёт её в __context__, а __cause__ остаётся None. В Node.js 24 у new Error(\"read failed\") внутри catch без опции cause поле .cause равно undefined. Контракт требует явный __cause__: from говорит, что новая ошибка - прямое следствие исходной, а __context__ появляется у любой ошибки, брошенной во время обработки другой, даже случайной.",
+          "print() без file= пишет в stdout, как console.log. Сообщение об ошибке печатай через print(..., file=sys.stderr), это аналог console.error: скрипт дежурства читает stdout как данные, и строка ошибки там выглядит как результат. Код выхода main возвращает числом, а в __main__.py его отдаёт процессу raise SystemExit(main()). Похоже на process.exitCode в Node.js, но есть разница: raise останавливает выполнение, и print(\"after\") после raise SystemExit(1) не выполнится. В Node.js после process.exitCode = 1 следующая строка console.log(\"after\") выполнится, а код 1 процесс вернёт только при выходе.",
+          "Создай парсер как argparse.ArgumentParser(prog=\"devkit\", color=False): с Python 3.14 при PYTHON_COLORS=1 сообщение об ошибке начинается с кода цвета \\x1b, а не с usage. Подкоманды делает parser.add_subparsers(dest=\"command\", required=True), у каждой свой add_parser и свои аргументы. choices=LEVELS отклоняет чужой уровень, type=int превращает --limit в число. Ошибку использования argparse сообщает сам: печатает usage в stderr и бросает SystemExit(2). Не перехватывай SystemExit в main, иначе код 2 потеряется; для --limit меньше 1 подойдёт parser.error(...), он делает то же самое."
+        ],
+        "en": [
+          "UnicodeDecodeError is a subclass of ValueError, not of OSError, so except OSError does not catch a file with broken bytes: list both classes in one except (OSError, UnicodeDecodeError) as error. Raise the new error with raise DevkitError(...) from error. It is the analog of new Error(message, { cause: err }) in JS: the original error is in __cause__, and the traceback shows both. The difference without from: raise RuntimeError(\"read failed\") inside except OSError still keeps the handled error, Python puts it into __context__ itself, and __cause__ stays None. In Node.js 24 new Error(\"read failed\") inside catch without the cause option has the field .cause equal to undefined. The contract requires an explicit __cause__: from says that the new error is a direct consequence of the original one, while __context__ appears on any error raised while another one is handled, even an accidental one.",
+          "print() without file= writes to stdout, like console.log. Print the error message with print(..., file=sys.stderr), the analog of console.error: the on-call script reads stdout as data, and an error line there looks like a result. main returns the exit code as a number, and in __main__.py raise SystemExit(main()) hands it to the process. It is similar to process.exitCode in Node.js, but there is a difference: raise stops execution, and print(\"after\") after raise SystemExit(1) does not run. In Node.js after process.exitCode = 1 the next line console.log(\"after\") runs, and the process returns code 1 only when it exits.",
+          "Create the parser as argparse.ArgumentParser(prog=\"devkit\", color=False): since Python 3.14 with PYTHON_COLORS=1 the error message starts with the color code \\x1b, not with usage. Subcommands are made by parser.add_subparsers(dest=\"command\", required=True), each with its own add_parser and its own arguments. choices=LEVELS rejects a level outside the list, type=int turns --limit into a number. argparse reports a usage error itself: it prints the usage to stderr and raises SystemExit(2). Do not catch SystemExit in main, otherwise code 2 is lost; for --limit less than 1 parser.error(...) fits, it does the same."
+        ],
+        "fi": [
+          "UnicodeDecodeError on ValueError-luokan aliluokka eikä OSError-luokan, joten except OSError ei nappaa tiedostoa, jossa on rikkinäisiä tavuja: luettele molemmat luokat samassa lohkossa except (OSError, UnicodeDecodeError) as error. Nosta uusi virhe muodossa raise DevkitError(...) from error. Se vastaa JS:n new Error(message, { cause: err }): alkuperäinen virhe on kentässä __cause__, ja jäljitys (traceback) näyttää molemmat. Ero ilman from-sanaa: raise RuntimeError(\"read failed\") lohkon except OSError sisällä säilyttää silti käsitellyn virheen, Python laittaa sen itse kenttään __context__, ja __cause__ jää arvoon None. Node.js 24:ssä new Error(\"read failed\") catch-lohkon sisällä ilman cause-optiota saa kentän .cause arvoksi undefined. Sopimus vaatii nimenomaisen __cause__-kentän: from kertoo, että uusi virhe on suora seuraus alkuperäisestä, kun taas __context__ tulee mihin tahansa virheeseen, joka nostetaan toisen käsittelyn aikana, myös vahingossa.",
+          "print() ilman file=-argumenttia kirjoittaa stdout-virtaan, kuten console.log. Tulosta virheilmoitus kutsulla print(..., file=sys.stderr), se vastaa console.error-kutsua: päivystyksen skripti lukee stdout-virtaa datana, ja virherivi näyttää siellä tulokselta. main palauttaa paluukoodin lukuna, ja tiedostossa __main__.py raise SystemExit(main()) antaa sen prosessille. Se muistuttaa Node.js:n process.exitCode-kenttää, mutta on ero: raise pysäyttää suorituksen, eikä print(\"after\") rivin raise SystemExit(1) jälkeen suoritu. Node.js:ssä rivin process.exitCode = 1 jälkeen seuraava rivi console.log(\"after\") suoritetaan, ja prosessi palauttaa koodin 1 vasta päättyessään.",
+          "Luo jäsennin muodossa argparse.ArgumentParser(prog=\"devkit\", color=False): Python 3.14:stä alkaen virheilmoitus alkaa ympäristössä PYTHON_COLORS=1 värikoodilla \\x1b eikä sanalla usage. Alikomennot tekee parser.add_subparsers(dest=\"command\", required=True), ja jokaisella on oma add_parser ja omat argumentit. choices=LEVELS hylkää tason, jota ei ole listassa, type=int muuttaa valitsimen --limit luvuksi. Käyttövirheestä argparse ilmoittaa itse: se tulostaa usage-rivin stderr-virtaan ja nostaa SystemExit(2). Älä nappaa SystemExit-poikkeusta main-funktiossa, muuten koodi 2 katoaa; jos --limit on pienempi kuin 1, sopii parser.error(...), joka tekee saman."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "version-ordering",
+      "module": "classes-and-data",
+      "kind": "pytest",
+      "dir": "course/classes-and-data/version-ordering",
+      "workdir": "version-ordering",
+      "boss": false,
+      "hasScaffold": false,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Порядок версий",
+        "en": "Version order",
+        "fi": "Versioiden järjestys"
+      },
+      "hints": {
+        "ru": [
+          "Импортируй dataclass из dataclasses и поставь @dataclass(order=True) над классом. Поля - строки с аннотацией major: int и так далее, в порядке major, minor, patch: order=True сравнивает объекты как кортежи полей именно в этом порядке.",
+          "Режь очищенную строку через text.strip().split(\".\") и проверь, что частей три. part.isdigit() отсеет знак, пробел и подчёркивание, но пропустит, например, арабско-индийские цифры (U+0660-U+0669); вместе с part.isascii() остаются только 0-9. Пустая часть из 1..0 даёт False в isdigit(), а длину части проверяет len(part) <= 9. Проверку всех трёх частей можно написать циклом или через all(...): all получает выражение вида is_valid(part) for part in parts и возвращает True, только если условие верно для каждой части.",
+          "В Version передавай числа int(part), а не строки: аннотация major: int ничего не превращает, и Version(\"1\", \"10\", \"0\") сравнивался бы посимвольно."
+        ],
+        "en": [
+          "Import dataclass from dataclasses and put @dataclass(order=True) above the class. Fields are lines with an annotation major: int and so on, in the order major, minor, patch: order=True compares objects as tuples of the fields in exactly this order.",
+          "Split the cleaned string with text.strip().split(\".\") and check that there are three parts. part.isdigit() filters out a sign, a space and an underscore, but lets through, for example, Arabic-Indic digits (U+0660-U+0669); together with part.isascii() only 0-9 remain. An empty part from 1..0 gives False in isdigit(), and len(part) <= 9 checks the length of a part. You can write the check of all three parts with a loop or with all(...): all gets an expression of the form is_valid(part) for part in parts and returns True only if the condition holds for every part.",
+          "Pass numbers int(part) to Version, not strings: the annotation major: int converts nothing, and Version(\"1\", \"10\", \"0\") would be compared character by character."
+        ],
+        "fi": [
+          "Tuo dataclass moduulista dataclasses ja laita @dataclass(order=True) luokan yläpuolelle. Kentät ovat annotoituja rivejä major: int ja niin edelleen järjestyksessä major, minor, patch: order=True vertaa olioita kenttien monikkoina juuri tässä järjestyksessä.",
+          "Pilko siivottu merkkijono kutsulla text.strip().split(\".\") ja tarkista, että osia on kolme. part.isdigit() karsii etumerkin, välilyönnin ja alaviivan, mutta päästää läpi esimerkiksi arabialais-intialaiset numerot (U+0660-U+0669); yhdessä part.isascii()-kutsun kanssa jäljelle jäävät vain 0-9. Tyhjä osa merkkijonosta 1..0 antaa isdigit()-kutsussa False, ja osan pituuden tarkistaa len(part) <= 9. Kaikkien kolmen osan tarkistuksen voi kirjoittaa silmukalla tai all(...)-kutsulla: all saa lausekkeen muotoa is_valid(part) for part in parts ja palauttaa True vain, jos ehto pätee jokaiseen osaan.",
+          "Välitä Version-luokalle luvut int(part), ei merkkijonoja: annotaatio major: int ei muunna mitään, ja Version(\"1\", \"10\", \"0\") vertautuisi merkki kerrallaan."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "boss-repo-models",
+      "module": "classes-and-data",
+      "kind": "pytest",
+      "dir": "course/classes-and-data/boss-repo-models",
+      "workdir": "devkit",
+      "boss": true,
+      "hasScaffold": true,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Модели репозиториев",
+        "en": "Repository models",
+        "fi": "Repositorioiden mallit"
+      },
+      "hints": {
+        "ru": [
+          "@dataclass(frozen=True) сам пишет __init__, __eq__, __repr__ и __hash__ по аннотированным полям класса, а присваивание полю после создания бросает dataclasses.FrozenInstanceError. Это строже, чем Object.freeze в JS: там запись в замороженный объект вне strict mode молча игнорируется. Альтернативный конструктор из словаря - @classmethod from_dict(cls, data), он получает класс первым аргументом и возвращает cls(...), примерно как static fromJSON в классе TypeScript. Разница видна на подклассе: в Python make = TaggedRepo.from_dict сохраняет cls, и make(data) создаёт TaggedRepo. В JS после const make = TaggedRepo.fromJSON вызов make(data) у фабрики с return new this(data) бросает TypeError: this там undefined.",
+          "bool в Python - подкласс int: isinstance(True, int) даёт True, а True + True == 2. Поэтому для stars одной проверки isinstance(value, int) мало, сначала отсей bool. В JSON true и 42 разных типов, а после json.loads они оба проходят такую проверку. topics приходит списком: проверь, что каждый элемент - строка, и сохрани tuple(...), чтобы замороженный Repo не держал изменяемый список.",
+          "Без @property выражение repo.is_active даёт связанный метод, а не bool. Метод всегда истинен в if, поэтому архивные репозитории тоже попадут в сводку. В JS так же ведёт себя if (repo.isActive) без скобок у метода, а аналог @property - get isActive() в классе. Есть и разница: f = repo.is_active в Python - связанный метод, он помнит свой объект, и f() вернёт ответ. В JS const f = repo.isActive отрывает метод от объекта, и f() внутри класса бросит в Node.js 24 TypeError: Cannot read properties of undefined (reading 'archived'), потому что this там undefined. Сводку собирай в обычный словарь и в конце построй новый по sorted(...) ключей: словари хранят порядок вставки."
+        ],
+        "en": [
+          "@dataclass(frozen=True) writes __init__, __eq__, __repr__ and __hash__ itself from the annotated fields of the class, and an assignment to a field after creation raises dataclasses.FrozenInstanceError. This is stricter than Object.freeze in JS: there a write to a frozen object outside strict mode is silently ignored. The alternative constructor from a dictionary is @classmethod from_dict(cls, data): it gets the class as its first argument and returns cls(...), roughly like static fromJSON in a TypeScript class. The difference shows on a subclass: in Python make = TaggedRepo.from_dict keeps cls, and make(data) creates a TaggedRepo. In JS after const make = TaggedRepo.fromJSON the call make(data) of a factory with return new this(data) throws TypeError: this is undefined there.",
+          "bool in Python is a subclass of int: isinstance(True, int) gives True, and True + True == 2. So for stars one check isinstance(value, int) is not enough, filter out bool first. In JSON true and 42 have different types, but after json.loads both pass such a check. topics comes as a list: check that each element is a string, and store tuple(...), so that the frozen Repo does not hold a mutable list.",
+          "Without @property the expression repo.is_active gives a bound method, not a bool. A method is always truthy in if, so archived repositories also get into the summary. In JS if (repo.isActive) without parentheses on a method behaves the same, and the counterpart of @property is get isActive() in a class. There is a difference too: f = repo.is_active in Python is a bound method, it remembers its object, and f() returns the answer. In JS const f = repo.isActive detaches the method from the object, and f() inside a class throws in Node.js 24 TypeError: Cannot read properties of undefined (reading 'archived'), because this is undefined there. Collect the summary in a plain dictionary and at the end build a new one by sorted(...) of the keys: dictionaries keep insertion order."
+        ],
+        "fi": [
+          "@dataclass(frozen=True) kirjoittaa itse metodit __init__, __eq__, __repr__ ja __hash__ luokan annotoitujen kenttien perusteella, ja sijoitus kenttään luonnin jälkeen nostaa dataclasses.FrozenInstanceError-poikkeuksen. Tämä on tiukempaa kuin JS:n Object.freeze: siellä kirjoitus jäädytettyyn olioon ohitetaan strict moden ulkopuolella hiljaa. Vaihtoehtoinen konstruktori sanakirjasta on @classmethod from_dict(cls, data): se saa luokan ensimmäisenä argumenttina ja palauttaa cls(...)-olion, suunnilleen kuten static fromJSON TypeScript-luokassa. Ero näkyy aliluokassa: Pythonissa make = TaggedRepo.from_dict säilyttää cls-arvon, ja make(data) luo TaggedRepo-olion. JS:ssä rivin const make = TaggedRepo.fromJSON jälkeen kutsu make(data) heittää TypeError-virheen, jos tehdasfunktiossa on return new this(data): this on siellä undefined.",
+          "bool on Pythonissa int-luokan aliluokka: isinstance(True, int) antaa True, ja True + True == 2. Siksi stars-kentälle yksi tarkistus isinstance(value, int) ei riitä, karsi ensin bool. JSON:ssa true ja 42 ovat eri tyyppiä, mutta json.loads-kutsun jälkeen molemmat läpäisevät tällaisen tarkistuksen. topics tulee listana: tarkista, että jokainen alkio on merkkijono, ja tallenna tuple(...), jotta jäädytetty Repo ei pidä muuttuvaa listaa.",
+          "Ilman @property-dekoraattoria lauseke repo.is_active antaa sidotun metodin eikä bool-arvoa. Metodi on if-ehdossa aina tosi, joten myös arkistoidut repositoriot päätyvät yhteenvetoon. JS:ssä if (repo.isActive) ilman metodin sulkeita toimii samoin, ja @property-dekoraattorin vastine on get isActive() luokassa. Eroakin on: f = repo.is_active on Pythonissa sidottu metodi, se muistaa olionsa, ja f() palauttaa vastauksen. JS:ssä const f = repo.isActive irrottaa metodin oliosta, ja f() heittää luokan sisällä Node.js 24:ssä TypeError: Cannot read properties of undefined (reading 'archived'), koska this on siellä undefined. Kerää yhteenveto tavalliseen sanakirjaan ja rakenna lopuksi uusi avainten sorted(...)-järjestyksessä: sanakirjat säilyttävät lisäysjärjestyksen."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "generic-first",
+      "module": "types-and-quality",
+      "kind": "pytest",
+      "dir": "course/types-and-quality/generic-first",
+      "workdir": "generic-first",
+      "boss": false,
+      "hasScaffold": false,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Первый элемент или None",
+        "en": "First element or None",
+        "fi": "Ensimmäinen alkio tai None"
+      },
+      "hints": {
+        "ru": [
+          "Аннотация -> T | None ничего не проверяет при запуске: items[0] на пустой последовательности всё равно бросит IndexError. Проверь пустоту до обращения по индексу.",
+          "Пустая последовательность ложна, поэтому её можно проверить одним if до обращения по индексу. Не проверяй сам первый элемент: 0 и пустая строка - тоже нормальные первые элементы."
+        ],
+        "en": [
+          "The annotation -> T | None checks nothing at run time: items[0] on an empty sequence still raises IndexError. Check for emptiness before indexing.",
+          "An empty sequence is falsy, so you can check it with one if before indexing. Do not check the first element itself: 0 and an empty string are normal first elements too."
+        ],
+        "fi": [
+          "Annotaatio -> T | None ei tarkista ajon aikana mitään: items[0] tyhjälle jonolle nostaa silti virheen IndexError. Tarkista tyhjyys ennen indeksointia.",
+          "Tyhjä jono on epätosi, joten sen voi tarkistaa yhdellä if-lauseella ennen indeksointia. Älä tarkista itse ensimmäistä alkiota: 0 ja tyhjä merkkijono ovat myös tavallisia ensimmäisiä alkioita."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "boss-typed-devkit",
+      "module": "types-and-quality",
+      "kind": "pytest",
+      "dir": "course/types-and-quality/boss-typed-devkit",
+      "workdir": "devkit",
+      "boss": true,
+      "hasScaffold": true,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Типизированный devkit",
+        "en": "Typed devkit",
+        "fi": "Tyypitetty devkit"
+      },
+      "hints": {
+        "ru": [
+          "Protocol в Python работает как interface в TypeScript: тип проверяется по форме, а не по наследованию. Классу не нужно наследовать LogSource, достаточно метода read_text(self) -> str. Поэтому pathlib.Path и любой поддельный объект в тесте подходят как источник. Разница видна во время работы: interface из TypeScript исчезает из собранного JavaScript, а LogSource в Python остаётся обычным объектом класса, print(LogSource) его покажет. Но isinstance(source, LogSource) без декоратора @runtime_checkable бросит TypeError, так что форму проверяет только pyright. Внутри build_report вызывай только source.read_text() и не открывай файлы сам.",
+          "TypedDict описывает форму обычного словаря, как type ServiceReport = { service: string; counts: Record<string, number>; total: number } в TypeScript. Во время работы это обычный dict, а ключи проверяет только pyright. Разница с объектом JS видна на отсутствующем ключе: report[\"total\"] без такого ключа бросает KeyError, а report.total у обычного объекта JS даёт undefined. Отчёт собирай из summarize_by_service: там уже есть сервисы в алфавитном порядке и все четыре уровня, а total - это sum(counts.values()).",
+          "Если worst_service аннотирована -> str, pyright отметит строку return None, которая срабатывает, когда ни в одном отчёте нет ERROR: None не подходит к str. Нужна аннотация -> str | None. Python при запуске аннотации не проверяет: функция с -> str спокойно вернёт None, а pyright это несовпадение найдёт. Чтобы увидеть его ошибки сразу, запусти из work/devkit/ команду uv run --project ../.. pyright devkit/report.py."
+        ],
+        "en": [
+          "Protocol in Python works like interface in TypeScript: the type is checked by shape, not by inheritance. A class does not need to inherit from LogSource, the method read_text(self) -> str is enough. So pathlib.Path and any fake object in a test fit as a source. The difference shows at run time: an interface from TypeScript disappears from the built JavaScript, while LogSource in Python stays an ordinary class object, print(LogSource) shows it. But isinstance(source, LogSource) without the decorator @runtime_checkable raises TypeError, so only pyright checks the shape. Inside build_report call only source.read_text() and do not open files yourself.",
+          "TypedDict describes the shape of an ordinary dictionary, like type ServiceReport = { service: string; counts: Record<string, number>; total: number } in TypeScript. At run time it is an ordinary dict, and only pyright checks the keys. The difference from a JS object shows on a missing key: report[\"total\"] without such a key raises KeyError, while report.total on an ordinary JS object gives undefined. Build the report from summarize_by_service: it already has the services in alphabetical order and all four levels, and total is sum(counts.values()).",
+          "If worst_service is annotated -> str, pyright marks the line return None, which fires when no report has ERROR: None does not fit str. You need the annotation -> str | None. Python does not check annotations at run time: a function with -> str calmly returns None, and pyright finds this mismatch. To see its errors right away, run the command uv run --project ../.. pyright devkit/report.py from work/devkit/."
+        ],
+        "fi": [
+          "Pythonin Protocol toimii kuten TypeScriptin interface: tyyppi tarkistetaan muodon eikä periytymisen perusteella. Luokan ei tarvitse periytyä luokasta LogSource, metodi read_text(self) -> str riittää. Siksi pathlib.Path ja mikä tahansa testin valeolio kelpaavat lähteeksi. Ero näkyy ajon aikana: TypeScriptin interface katoaa käännetystä JavaScriptistä, mutta Pythonin LogSource pysyy tavallisena luokkaoliona, ja print(LogSource) näyttää sen. Mutta isinstance(source, LogSource) ilman dekoraattoria @runtime_checkable nostaa virheen TypeError, joten muodon tarkistaa vain pyright. Kutsu funktion build_report sisällä vain source.read_text() äläkä avaa tiedostoja itse.",
+          "TypedDict kuvaa tavallisen sanakirjan muodon, kuten type ServiceReport = { service: string; counts: Record<string, number>; total: number } TypeScriptissä. Ajon aikana se on tavallinen dict, ja avaimet tarkistaa vain pyright. Ero JS-olioon näkyy puuttuvassa avaimessa: report[\"total\"] ilman tällaista avainta nostaa virheen KeyError, kun taas report.total tavallisella JS-oliolla antaa undefined. Kokoa raportti funktion summarize_by_service tuloksesta: siinä ovat jo palvelut aakkosjärjestyksessä ja kaikki neljä tasoa, ja total on sum(counts.values()).",
+          "Jos worst_service on annotoitu -> str, pyright merkitsee rivin return None, joka laukeaa, kun missään raportissa ei ole ERROR-merkintöjä: None ei sovi tyyppiin str. Tarvitset annotaation -> str | None. Python ei tarkista annotaatioita ajon aikana: funktio, jolla on -> str, palauttaa rauhassa None, ja pyright löytää tämän ristiriidan. Nähdäksesi sen virheet heti aja kansiosta work/devkit/ komento uv run --project ../.. pyright devkit/report.py."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "utc-timestamps",
+      "module": "data-and-network",
+      "kind": "pytest",
+      "dir": "course/data-and-network/utc-timestamps",
+      "workdir": "utc-timestamps",
+      "boss": false,
+      "hasScaffold": false,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Время в UTC",
+        "en": "Time in UTC",
+        "fi": "Aika UTC-muodossa"
+      },
+      "hints": {
+        "ru": [
+          "datetime.fromisoformat(text) разбирает строку и сам бросает ValueError на тексте, который не отметка времени. Импорт: from datetime import UTC, datetime.",
+          "replace(tzinfo=UTC) только меняет подпись пояса, и 10:00+02:00 остаётся 10:00. Перевод в UTC делает astimezone(UTC), а строку даёт isoformat().",
+          "У отметки без смещения tzinfo равен None. Проверь это через if moment.tzinfo is None: до astimezone и брось ValueError: иначе astimezone возьмёт местный пояс машины."
+        ],
+        "en": [
+          "datetime.fromisoformat(text) parses the string and itself raises ValueError on text that is not a timestamp. Import: from datetime import UTC, datetime.",
+          "replace(tzinfo=UTC) only changes the zone label, and 10:00+02:00 stays 10:00. The move to UTC is done by astimezone(UTC), and the string comes from isoformat().",
+          "A timestamp without an offset has tzinfo equal to None. Check it with if moment.tzinfo is None: before astimezone and raise ValueError: otherwise astimezone takes the local zone of the machine."
+        ],
+        "fi": [
+          "datetime.fromisoformat(text) jäsentää merkkijonon ja nostaa itse ValueError-poikkeuksen tekstistä, joka ei ole aikaleima. Tuonti: from datetime import UTC, datetime.",
+          "replace(tzinfo=UTC) vain vaihtaa vyöhykkeen merkinnän, ja 10:00+02:00 jää 10:00:ksi. Siirron UTC-aikaan tekee astimezone(UTC), ja merkkijonon antaa isoformat().",
+          "Aikaleimalla ilman siirtymää tzinfo on None. Tarkista se rivillä if moment.tzinfo is None: ennen astimezone-kutsua ja nosta ValueError: muuten astimezone ottaa koneen paikallisen vyöhykkeen."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "boss-api-client",
+      "module": "data-and-network",
+      "kind": "pytest",
+      "dir": "course/data-and-network/boss-api-client",
+      "workdir": "devkit",
+      "boss": true,
+      "hasScaffold": true,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Клиент API",
+        "en": "API client",
+        "fi": "API-asiakas"
+      },
+      "hints": {
+        "ru": [
+          "Запрос с заголовком собирается так: urllib.request.Request(url, headers={\"Accept\": \"application/json\"}), а отправляет его urllib.request.urlopen(request, timeout=timeout) внутри with. Тело ответа - это bytes из response.read(), json.loads принимает их напрямую. Отличие от fetch в JS: здесь нет await, вызов блокирует поток. timeout здесь - не срок на весь запрос, а предел для каждого ожидания сокета: соединения и каждого чтения. Ruff с правилами кита помечает urlopen и Request с адресом из переменной правилом S310 даже после проверки схемы. Тесты принимают оба способа; без этого предупреждения запрос отправляет метод open(url, timeout=...) объекта из urllib.request.build_opener(), а заголовок задаётся через opener.addheaders.",
+          "fetch в JS считает ответ 404 обычным ответом и возвращает ответ, у которого response.ok равно false. urlopen для статуса 400 и больше сам бросает urllib.error.HTTPError. Не читай тело этой ошибки как данные: превращай её в ApiError с кодом error.code в сообщении и пиши raise ApiError(...) from None: текст HTTPError после редиректа на схему, по которой urllib не идёт, повторяет весь Location вместе со строкой запроса. Перехватывай HTTPError раньше OSError, потому что HTTPError - подкласс URLError, а URLError - подкласс OSError.",
+          "Порядок для fetch_json: сначала проверь адрес (urlsplit, схема http или https, порт, urldefrag), потом один запрос в try, где каждое исключение из README превращается в ApiError через raise ApiError(...) from None, и только потом json.loads в своём try. Порядок для fetch_repos: вызови fetch_json по имени модуля, проверь, что ответ - словарь со списком repos и в этом списке одни словари, потом отдай записи в Repo.from_dict по порядку и не пропусти два репозитория с одним name, как в load_repos."
+        ],
+        "en": [
+          "A request with a header is built like this: urllib.request.Request(url, headers={\"Accept\": \"application/json\"}), and urllib.request.urlopen(request, timeout=timeout) inside with sends it. The response body is bytes from response.read(), json.loads accepts them directly. The difference from fetch in JS: there is no await here, the call blocks the thread. timeout here is not a deadline for the whole request, but a limit for each wait on the socket: the connection and each read. Ruff with the kit rules flags urlopen and Request with an address from a variable with the rule S310 even after the scheme check. The tests accept both ways; without this warning the request is sent by the method open(url, timeout=...) of the object from urllib.request.build_opener(), and the header is set through opener.addheaders.",
+          "fetch in JS treats a 404 response as a normal response and returns a response whose response.ok is false. urlopen itself raises urllib.error.HTTPError for status 400 and above. Do not read the body of this error as data: turn it into ApiError with the code error.code in the message and write raise ApiError(...) from None: after a redirect to a scheme that urllib does not follow, the text of HTTPError repeats the whole Location, query string too. Catch HTTPError before OSError, because HTTPError is a subclass of URLError, and URLError is a subclass of OSError.",
+          "The order for fetch_json: first check the address (urlsplit, the scheme http or https, the port, urldefrag), then one request in try, where each exception from the README turns into ApiError through raise ApiError(...) from None, and only then json.loads in its own try. The order for fetch_repos: call fetch_json by its name in the module, check that the response is a dictionary with the list repos and that this list holds only dictionaries, then give the entries to Repo.from_dict in order and do not let two repositories with the same name through, as in load_repos."
+        ],
+        "fi": [
+          "Pyyntö otsakkeen kanssa kootaan näin: urllib.request.Request(url, headers={\"Accept\": \"application/json\"}), ja sen lähettää urllib.request.urlopen(request, timeout=timeout) with-lohkon sisällä. Vastauksen runko on response.read()-kutsun antamat bytes-tavut, ja json.loads ottaa ne vastaan suoraan. Ero JS:n fetchiin: tässä ei ole awaitia, vaan kutsu estää säikeen. timeout ei tässä ole koko pyynnön määräaika, vaan raja jokaiselle soketin odotukselle: yhteyden muodostukselle ja jokaiselle lukemiselle. Ruff paketin säännöillä merkitsee urlopen- ja Request-kutsut, joiden osoite tulee muuttujasta, säännöllä S310 vielä skeeman tarkistuksen jälkeenkin. Testit hyväksyvät kummankin tavan; ilman tätä varoitusta pyynnön lähettää urllib.request.build_opener()-kutsun antaman olion metodi open(url, timeout=...), ja otsake asetetaan kentän opener.addheaders kautta.",
+          "JS:n fetch pitää 404-vastausta tavallisena vastauksena ja palauttaa vastauksen, jonka response.ok on false. urlopen nostaa tilakoodista 400 ylöspäin itse urllib.error.HTTPError-poikkeuksen. Älä lue tämän virheen runkoa datana: muuta se ApiError-poikkeukseksi, jonka viestissä on koodi error.code, ja kirjoita raise ApiError(...) from None: kun uudelleenohjaus vie skeemaan, jota urllib ei seuraa, HTTPError-poikkeuksen teksti toistaa koko Location-arvon kyselymerkkijonoineen. Nappaa HTTPError ennen OSError-poikkeusta, koska HTTPError on URLError-luokan aliluokka ja URLError on OSError-luokan aliluokka.",
+          "Järjestys fetch_json-funktiolle: tarkista ensin osoite (urlsplit, skeema http tai https, portti, urldefrag), sitten yksi pyyntö try-lohkossa, jossa jokainen README-tiedoston poikkeus muuttuu ApiError-poikkeukseksi lauseella raise ApiError(...) from None, ja vasta sitten json.loads omassa try-lohkossaan. Järjestys fetch_repos-funktiolle: kutsu fetch_json-funktiota sen nimellä moduulissa, tarkista, että vastaus on sanakirja, jossa on lista repos ja että listassa on pelkkiä sanakirjoja, anna sitten merkinnät järjestyksessä Repo.from_dict-metodille äläkä päästä läpi kahta repositoriota, joilla on sama name, kuten load_repos-funktiossa."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "gather-results",
+      "module": "async-vs-promise",
+      "kind": "pytest",
+      "dir": "course/async-vs-promise/gather-results",
+      "workdir": "gather-results",
+      "boss": false,
+      "hasScaffold": false,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Длины слов через gather",
+        "en": "Word lengths with gather",
+        "fi": "Sanojen pituudet gatherilla"
+      },
+      "hints": {
+        "ru": [
+          "Вызов word_length(word) без await только создаёт корутину. Собери список таких корутин и передай его в asyncio.gather через звёздочку: gather(*coros).",
+          "Результат asyncio.gather тоже нужно ждать: return await asyncio.gather(...). Без await функция вернёт не список чисел.",
+          "Не жди слова по одному в цикле: тогда вызовы идут друг за другом, и тест test_gather_runs_together это заметит."
+        ],
+        "en": [
+          "A call word_length(word) without await only creates a coroutine. Collect a list of such coroutines and pass it to asyncio.gather with a star: gather(*coros).",
+          "The result of asyncio.gather must be awaited too: return await asyncio.gather(...). Without await the function returns something that is not a list of numbers.",
+          "Do not await the words one by one in a loop: then the calls go one after another, and the test test_gather_runs_together notices it."
+        ],
+        "fi": [
+          "Kutsu word_length(word) ilman awaitia vain luo korutiinin. Kerää lista tällaisista korutiineista ja anna se funktiolle asyncio.gather tähden kanssa: gather(*coros).",
+          "Myös funktion asyncio.gather tulosta pitää odottaa: return await asyncio.gather(...). Ilman awaitia funktio ei palauta lukujen listaa.",
+          "Älä odota sanoja yksi kerrallaan silmukassa: silloin kutsut menevät peräkkäin, ja testi test_gather_runs_together huomaa sen."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "boss-async-fetch",
+      "module": "async-vs-promise",
+      "kind": "pytest",
+      "dir": "course/async-vs-promise/boss-async-fetch",
+      "workdir": "devkit",
+      "boss": true,
+      "hasScaffold": true,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Параллельная загрузка",
+        "en": "Parallel loading",
+        "fi": "Rinnakkainen lataus"
+      },
+      "hints": {
+        "ru": [
+          "В JS предел одновременных запросов обычно пишут сами или берут библиотеку вроде p-limit. В asyncio один из способов - asyncio.Semaphore(limit): задача делает async with semaphore: и внутри await asyncio.to_thread(fetch_json, url, timeout). fetch_json блокирует поток, поэтому to_thread запускает её в потоке пула по умолчанию, а корутина ждёт результат и не держит цикл событий. Блокирующий вызов прямо в корутине (time.sleep, threading.Semaphore.acquire(), fetch_json без to_thread) останавливает весь цикл событий: стоят другие задачи, а таймауты asyncio не срабатывают вовремя. Ещё одно отличие от JS: вызов функции async def без await не выполняет её тело, а только создаёт объект корутины; в JS тело async-функции сразу выполняется до первого await.",
+          "Promise.all отклоняется с первой ошибкой, а работа остальных промисов идёт дальше: сам промис отменить нельзя, запрос fetch прерывают отдельно, через AbortSignal. asyncio.gather без return_exceptions=True похож на него: первая ошибка сразу приходит к await, остальные задачи не отменяются и продолжают работать. asyncio.TaskGroup при обычной ошибке запроса, такой как ApiError, отменяет остальные задачи, ждёт их и бросает ExceptionGroup с ошибками задач; except* ApiError ловит нужную часть группы. Это правило для обычных исключений: CancelledError, KeyboardInterrupt и SystemExit ведут себя иначе. Наружу должна уйти сама ApiError, а не группа: запомни первую ошибку и брось её после блока async with. Если бросить её прямо внутри except*, Python запишет группу в её __context__ вместо исходной HTTPError: тесты это примут, но надёжнее бросать ошибку уже после всего try.",
+          "Результаты пиши по индексу в список длины len(urls), а не в порядке готовности, как отдаёт их asyncio.as_completed. Порядок старта задаёт порядок создания задач: create_task в цикле по urls, а Semaphore будит ждущие задачи в порядке очереди. Тонкость: задача с упавшим запросом освобождает слот раньше, чем TaskGroup отменит ждущих, и одна из них может успеть его занять и начать запрос. Поэтому заведи флаг \"уже была ошибка\" и проверяй его сразу после входа в async with semaphore, до вызова asyncio.to_thread. Уже запущенный поток отмена не останавливает: вызов fetch_json в нём доработает или упадёт на своём timeout, а asyncio.run перед выходом ждёт потоки пула по умолчанию (до 5 минут)."
+        ],
+        "en": [
+          "In JS a limit on concurrent requests is usually written by hand or taken from a library like p-limit. In asyncio one of the ways is asyncio.Semaphore(limit): a task does async with semaphore: and inside it await asyncio.to_thread(fetch_json, url, timeout). fetch_json blocks the thread, so to_thread runs it in a thread of the default pool, and the coroutine waits for the result and does not hold the event loop. A blocking call right in a coroutine (time.sleep, threading.Semaphore.acquire(), fetch_json without to_thread) stops the whole event loop: the other tasks stand still, and the asyncio timeouts do not fire in time. One more difference from JS: a call of an async def function without await does not run its body, it only creates a coroutine object; in JS the body of an async function runs at once up to the first await.",
+          "Promise.all rejects with the first error, and the work of the other promises goes on: a promise itself cannot be canceled, a fetch request is interrupted separately, with AbortSignal. asyncio.gather without return_exceptions=True is similar: the first error comes to await at once, the other tasks are not canceled and keep working. asyncio.TaskGroup on a plain request error such as ApiError cancels the other tasks, waits for them and raises an ExceptionGroup with the errors of the tasks; except* ApiError catches the needed part of the group. This rule is for plain exceptions: CancelledError, KeyboardInterrupt and SystemExit behave differently. The ApiError itself must come out, not the group: remember the first error and raise it after the async with block. If you raise it right inside except*, Python writes the group into its __context__ instead of the original HTTPError: the tests accept this, but it is safer to raise the error after the whole try.",
+          "Write the results by index into a list of length len(urls), not in the order they are ready, as asyncio.as_completed gives them. The order of the starts is set by the order the tasks are created: create_task in a loop over urls, and Semaphore wakes the waiting tasks in queue order. A subtle point: a task with a failed request frees its slot before TaskGroup cancels the waiting ones, and one of them may manage to take it and start a request. So keep a flag \"there was already an error\" and check it right after entering async with semaphore, before the call of asyncio.to_thread. Cancellation does not stop a thread that is already running: the fetch_json call in it finishes or fails on its timeout, and asyncio.run waits for the threads of the default pool before it exits (up to 5 minutes)."
+        ],
+        "fi": [
+          "JS:ssä samanaikaisten pyyntöjen raja kirjoitetaan yleensä itse tai otetaan kirjastosta, kuten p-limit. asynciossa yksi tavoista on asyncio.Semaphore(limit): tehtävä tekee async with semaphore: ja sen sisällä await asyncio.to_thread(fetch_json, url, timeout). fetch_json tukkii säikeen, joten to_thread suorittaa sen oletuspoolin säikeessä, ja korutiini odottaa tulosta pidättämättä tapahtumasilmukkaa. Tukkiva kutsu suoraan korutiinissa (time.sleep, threading.Semaphore.acquire(), fetch_json ilman to_threadia) pysäyttää koko tapahtumasilmukan: muut tehtävät seisovat, eivätkä asyncion aikakatkaisut laukea ajallaan. Vielä yksi ero JS:ään: async def -funktion kutsu ilman awaitia ei suorita sen runkoa, vaan luo vain korutiiniolion; JS:ssä async-funktion runko suoritetaan heti ensimmäiseen awaitiin asti.",
+          "Promise.all hylätään ensimmäisellä virheellä, ja muiden lupausten työ jatkuu: itse lupausta ei voi peruuttaa, fetch-pyyntö keskeytetään erikseen AbortSignalilla. asyncio.gather ilman return_exceptions=True muistuttaa sitä: ensimmäinen virhe tulee heti awaitiin, muita tehtäviä ei peruuteta ja ne jatkavat toimintaansa. asyncio.TaskGroup peruuttaa tavallisessa pyyntövirheessä, kuten ApiError, muut tehtävät, odottaa niitä ja nostaa ExceptionGroup-poikkeuksen, jossa ovat tehtävien virheet; except* ApiError nappaa ryhmästä tarvittavan osan. Tämä sääntö koskee tavallisia poikkeuksia: CancelledError, KeyboardInterrupt ja SystemExit toimivat toisin. Ulos pitää päätyä itse ApiError eikä ryhmä: muista ensimmäinen virhe ja nosta se async with -lohkon jälkeen. Jos nostat sen suoraan except*-lohkon sisällä, Python kirjoittaa sen __context__-kenttään ryhmän alkuperäisen HTTPErrorin sijaan: testit hyväksyvät tämän, mutta varmempaa on nostaa virhe vasta koko try-lohkon jälkeen.",
+          "Kirjoita tulokset indeksin mukaan listaan, jonka pituus on len(urls), eikä valmistumisjärjestyksessä, jossa asyncio.as_completed ne antaa. Käynnistysten järjestyksen määrää tehtävien luontijärjestys: kutsu create_task jokaiselle urls-sekvenssin alkiolle järjestyksessä, ja Semaphore herättää odottavat tehtävät jonon järjestyksessä. Hienovarainen kohta: tehtävä, jonka pyyntö kaatui, vapauttaa paikkansa ennen kuin TaskGroup peruuttaa odottavat, ja yksi niistä voi ehtiä varata sen ja aloittaa pyynnön. Siksi ota käyttöön lippu \"virhe on jo sattunut\" ja tarkista se heti, kun olet tullut lohkoon async with semaphore, ennen kutsua asyncio.to_thread. Jo käynnissä olevaa säiettä peruutus ei pysäytä: sen sisällä oleva fetch_json-kutsu suoritetaan loppuun tai se kaatuu omaan aikakatkaisuunsa timeout, ja asyncio.run odottaa ennen poistumistaan oletuspoolin säikeitä (enintään 5 minuuttia)."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "match-commands",
+      "module": "advanced-techniques",
+      "kind": "pytest",
+      "dir": "course/advanced-techniques/match-commands",
+      "workdir": "match-commands",
+      "boss": false,
+      "hasScaffold": false,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Команды через match",
+        "en": "Commands with match",
+        "fi": "Komennot match-lauseella"
+      },
+      "hints": {
+        "ru": [
+          "Образец [\"deploy\", service, *_] подходит и к команде с --force. Поставь [\"deploy\", service, \"--force\"] выше него, иначе он никогда не сработает.",
+          "Образец [name, *_] подходит к любому непустому списку, поэтому он идёт последним, а [] - отдельный case для пустой команды."
+        ],
+        "en": [
+          "The pattern [\"deploy\", service, *_] matches the command with --force too. Put [\"deploy\", service, \"--force\"] above it, otherwise it never wins.",
+          "The pattern [name, *_] matches any non-empty list, so it goes last, and [] is a separate case for the empty command."
+        ],
+        "fi": [
+          "Hahmo [\"deploy\", service, *_] sopii myös komentoon, jossa on --force. Pane [\"deploy\", service, \"--force\"] sen yläpuolelle, muuten se ei koskaan toteudu.",
+          "Hahmo [name, *_] sopii mihin tahansa ei-tyhjään listaan, joten se tulee viimeiseksi, ja [] on oma case tyhjälle komennolle."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "boss-devkit-helpers",
+      "module": "advanced-techniques",
+      "kind": "pytest",
+      "dir": "course/advanced-techniques/boss-devkit-helpers",
+      "workdir": "devkit",
+      "boss": true,
+      "hasScaffold": true,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Повтор и замер",
+        "en": "Retry and timing",
+        "fi": "Uusinta ja ajanmittaus"
+      },
+      "hints": {
+        "ru": [
+          "Для @retry(3) над def fetch(...) Python сначала вычисляет retry(3), потом значения по умолчанию у параметров и создаёт объект функции, передаёт его в декоратор и только после успешного возврата связывает имя fetch с результатом. Если декоратор бросит исключение, имя fetch сохранит прежнее значение. Поэтому запись def fetch(...) и потом fetch = retry(3)(fetch) - не то же самое: retry(3) идёт после значений по умолчанию, а имя fetch уже связано с недекорированной функцией. Декоратор получает функцию и возвращает обёртку. В JS это обычная функция высшего порядка: const fetchWithRetry = retry(3)(fetch). В TS декоратор нельзя поставить на обычную функцию, объявленную через function, а в Python декоратор ставится на любую def. Проверь times < 1 в самой retry, до def decorator: тогда @retry(0) бросает ValueError ещё до значений по умолчанию у def, а не при первом вызове функции.",
+          "В JS catch ловит всё, и чужую ошибку приходится бросать дальше самому: if (!(e instanceof X)) throw e. В Python except exceptions: ловит только исключения, у которых класс совпадает с типом из кортежа или наследует его по-настоящему; виртуальные подклассы, заведённые через register у ABC, except не ловит. Остальные исключения уходят наружу сами. Не пиши голый except: или except BaseException: - они ловят и KeyboardInterrupt (Ctrl+C), и SystemExit. Последний вызов удобно сделать после цикла, вне блока try: тогда его ошибка уходит наружу как есть. Если повторяешь внутри except, голый raise бросает текущее исключение дальше с его трассировкой.",
+          "Как и в JS, у обёртки своё имя: в JS обёртка function wrapper(...args) { return fn(...args); } так и остаётся с .name равным \"wrapper\", и в Python без лишнего кода у результата __name__ равен \"wrapper\", а __doc__ - докстрока wrapper (None, если её нет). Разница в том, что в Python это чинит одна строка: после @functools.wraps(fetch_status) над def wrapper значение wrapper.__name__ равно \"fetch_status\". wraps копирует __module__, __name__, __qualname__, __doc__ и другие атрибуты функции и кладёт саму функцию в __wrapped__. Для timed: @contextmanager делает менеджер контекста из генератора с одним yield. Ошибка блока with возникает внутри генератора на строке yield, поэтому код после yield без try/finally не выполнится: оберни yield в try:, а замер закончи в finally:, тогда время печатается и при ошибке. Время бери из time.perf_counter() (монотонные часы, как performance.now()), а не из time.time(): те могут прыгнуть при переводе системных часов. Разница в единицах: time.perf_counter() даёт секунды (float), а performance.now() - миллисекунды; timed печатает секунды, поэтому делить или умножать на 1000 не нужно."
+        ],
+        "en": [
+          "For @retry(3) above def fetch(...) Python first evaluates retry(3), then the default values of the parameters, creates the function object, passes it to the decorator and only after a successful return binds the name fetch to the result. If the decorator raises an exception, the name fetch keeps its old value. So writing def fetch(...) and then fetch = retry(3)(fetch) is not the same: retry(3) comes after the default values, and the name fetch is already bound to the undecorated function. A decorator gets a function and returns a wrapper. In JS it is a plain higher-order function: const fetchWithRetry = retry(3)(fetch). In TS a decorator cannot be put on a plain function declared with function, and in Python a decorator goes on any def. Check times < 1 in retry itself, before def decorator: then @retry(0) raises ValueError even before the default values of the def, not on the first call of the function.",
+          "In JS catch catches everything, and you have to rethrow a foreign error yourself: if (!(e instanceof X)) throw e. In Python except exceptions: catches only exceptions whose class equals a type from the tuple or really inherits from it; virtual subclasses made with register on an ABC are not caught by except. Other exceptions propagate by themselves. Do not write a bare except: or except BaseException: - they also catch KeyboardInterrupt (Ctrl+C) and SystemExit. It is handy to make the last call after the loop, outside the try block: then its error propagates as it is. If you retry inside except, a bare raise raises the current exception further with its traceback.",
+          "As in JS, the wrapper has its own name: in JS the wrapper function wrapper(...args) { return fn(...args); } stays with .name equal to \"wrapper\", and in Python without extra code the result has __name__ equal to \"wrapper\", and __doc__ is the docstring of wrapper (None if it has none). The difference is that in Python one line fixes it: after @functools.wraps(fetch_status) above def wrapper the value of wrapper.__name__ is \"fetch_status\". wraps copies __module__, __name__, __qualname__, __doc__ and other attributes of the function and puts the function itself into __wrapped__. For timed: @contextmanager makes a context manager from a generator with one yield. An error of the with block appears inside the generator at the yield line, so the code after yield does not run without try/finally: wrap yield in try:, and finish the measurement in finally:, then the time is printed on an error too. Take the time from time.perf_counter() (monotonic clock, like performance.now()), not from time.time(): that one can jump when the system clock is set. The difference in units: time.perf_counter() gives seconds (float), and performance.now() gives milliseconds; timed prints seconds, so you do not need to divide or multiply by 1000."
+        ],
+        "fi": [
+          "Kun rivin def fetch(...) yläpuolella on @retry(3), Python laskee ensin retry(3), sitten parametrien oletusarvot, luo funktio-olion, välittää sen dekoraattorille ja vasta onnistuneen paluun jälkeen sitoo nimen fetch tulokseen. Jos dekoraattori nostaa poikkeuksen, nimi fetch säilyttää aiemman arvonsa. Siksi kirjoitus def fetch(...) ja sen jälkeen fetch = retry(3)(fetch) ei ole sama asia: retry(3) tulee oletusarvojen jälkeen, ja nimi fetch on jo sidottu dekoroimattomaan funktioon. Dekoraattori saa funktion ja palauttaa kääreen. JS:ssä se on tavallinen korkeamman asteen funktio: const fetchWithRetry = retry(3)(fetch). TS:ssä dekoraattoria ei voi panna tavalliseen function-sanalla määriteltyyn funktioon, mutta Pythonissa dekoraattori käy mille tahansa defille. Tarkista times < 1 itse retry-funktiossa, ennen riviä def decorator: silloin @retry(0) nostaa ValueError-poikkeuksen jo ennen defin oletusarvoja eikä vasta funktion ensimmäisessä kutsussa.",
+          "JS:ssä catch nappaa kaiken, ja vieras virhe pitää heittää eteenpäin itse: if (!(e instanceof X)) throw e. Pythonissa except exceptions: nappaa vain poikkeukset, joiden luokka on sama kuin jokin monikon tyypeistä tai oikeasti periytyy siitä; virtuaalisia aliluokkia, jotka on luotu ABC:n register-metodilla, except ei nappaa. Muut poikkeukset menevät ulos itsestään. Älä kirjoita paljasta except: tai except BaseException: - ne nappaavat myös KeyboardInterruptin (Ctrl+C) ja SystemExitin. Viimeinen kutsu on kätevä tehdä silmukan jälkeen, try-lohkon ulkopuolella: silloin sen virhe menee ulos sellaisenaan. Jos toistat except-lohkon sisällä, paljas raise nostaa nykyisen poikkeuksen eteenpäin jäljityksineen.",
+          "Kuten JS:ssä, kääreellä on oma nimensä: JS:ssä kääre function wrapper(...args) { return fn(...args); } jää .name-arvolla \"wrapper\", ja Pythonissa ilman lisäkoodia tuloksen __name__ on \"wrapper\" ja __doc__ on wrapperin dokumenttimerkkijono (None, jos sitä ei ole). Ero on siinä, että Pythonissa tämän korjaa yksi rivi: kun rivin def wrapper yläpuolella on @functools.wraps(fetch_status), wrapper.__name__ on \"fetch_status\". wraps kopioi funktion attribuutit __module__, __name__, __qualname__, __doc__ ja joitakin muita attribuutteja ja panee itse funktion attribuuttiin __wrapped__. timedia varten: @contextmanager tekee kontekstinhallitsijan generaattorista, jossa on yksi yield. with-lohkon virhe syntyy generaattorin sisällä yield-rivillä, joten yieldin jälkeinen koodi ei ilman try/finally-rakennetta suoritu: kääri yield lohkoon try:, ja lopeta mittaus lohkossa finally:, silloin aika tulostuu myös virheessä. Ota aika funktiosta time.perf_counter() (monotoninen kello, kuten performance.now()), älä funktiosta time.time(): se voi hypätä, kun järjestelmän kelloa siirretään. Ero yksiköissä: time.perf_counter() antaa sekunteja (float), ja performance.now() millisekunteja; timed tulostaa sekunteja, joten luvulla 1000 ei tarvitse jakaa eikä kertoa."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "typed-fields",
+      "module": "metaprogramming",
+      "kind": "pytest",
+      "dir": "course/metaprogramming/typed-fields",
+      "workdir": "typed-fields",
+      "boss": false,
+      "hasScaffold": false,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Типизированные поля",
+        "en": "Typed fields",
+        "fi": "Tyypitetyt kentät"
+      },
+      "hints": {
+        "ru": [
+          "Один объект Field обслуживает все объекты класса: он создаётся один раз в теле класса. Поэтому значение нельзя хранить в self дескриптора. Храни его в самом объекте: obj.__dict__[self.name] = value, а имя поля бери из __set_name__. Запись прямо в obj.__dict__ не вызывает __set__ снова, поэтому рекурсии не будет.",
+          "isinstance(True, int) равно True: bool в Python - подкласс int. Для поля Field(int) проверь bool отдельно, до isinstance. А в __get__ сначала проверь obj is None: так Python читает атрибут через класс, Repo.stars, и тогда верни сам дескриптор.",
+          "__init_subclass__(cls, table=None, **kwargs) получает именованные аргументы из строки class. Порядок полей - это порядок ключей vars(cls): словарь тела класса хранит порядок объявления. Реестр держи в словаре на уровне модуля, а не в атрибуте подкласса."
+        ],
+        "en": [
+          "One Field object serves all objects of the class: it is created once in the class body. So the value cannot be stored in self of the descriptor. Store it in the object itself: obj.__dict__[self.name] = value, and take the field name from __set_name__. A write directly into obj.__dict__ does not call __set__ again, so there is no recursion.",
+          "isinstance(True, int) is True: bool in Python is a subclass of int. For the field Field(int) check bool separately, before isinstance. And in __get__ first check obj is None: this is how Python reads the attribute through the class, Repo.stars, and then return the descriptor itself.",
+          "__init_subclass__(cls, table=None, **kwargs) gets the keyword arguments from the class line. The order of the fields is the order of the keys of vars(cls): the dictionary of the class body keeps the order of declaration. Keep the registry in a dictionary at module level, not in an attribute of a subclass."
+        ],
+        "fi": [
+          "Yksi Field-olio palvelee luokan kaikkia olioita: se luodaan kerran luokan rungossa. Siksi arvoa ei voi tallentaa deskriptorin selfiin. Tallenna se itse olioon: obj.__dict__[self.name] = value, ja ota kentän nimi metodista __set_name__. Suora kirjoitus sanakirjaan obj.__dict__ ei kutsu metodia __set__ uudelleen, joten rekursiota ei tule.",
+          "isinstance(True, int) on True: Pythonissa bool on int-luokan aliluokka. Kentälle Field(int) tarkista bool erikseen, ennen isinstance-kutsua. Ja metodissa __get__ tarkista ensin obj is None: näin Python lukee attribuutin luokan kautta, Repo.stars, ja silloin palauta itse deskriptori.",
+          "__init_subclass__(cls, table=None, **kwargs) saa class-rivin nimetyt argumentit. Kenttien järjestys on vars(cls)-sanakirjan avainten järjestys: luokan rungon sanakirja säilyttää määrittelyjärjestyksen. Pidä rekisteri moduulitason sanakirjassa, älä aliluokan attribuutissa."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "boss-tool-registry",
+      "module": "metaprogramming",
+      "kind": "pytest",
+      "dir": "course/metaprogramming/boss-tool-registry",
+      "workdir": "devkit",
+      "boss": true,
+      "hasScaffold": true,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Реестр инструментов",
+        "en": "Tool registry",
+        "fi": "Työkalurekisteri"
+      },
+      "hints": {
+        "ru": [
+          "inspect.signature(func).parameters - упорядоченное отображение только для чтения: имя параметра -> объект Parameter, в порядке подписи. У каждого Parameter есть annotation, default и kind. Параметр без значения по умолчанию узнаётся по param.default is param.empty, а без аннотации - по param.annotation is param.empty. По имени можно передать только POSITIONAL_OR_KEYWORD и KEYWORD_ONLY. inspect.signature(func, annotation_format=Format.FORWARDREF) вычисляет аннотации в момент вызова: имя, определённое после def, уже найдётся, а имени, которого нет, достанется ForwardRef вместо NameError. Докстроку без отступов даёт inspect.getdoc(func).",
+          "list[str] - не класс, а псевдоним: typing.get_origin(list[str]) равен list, а typing.get_args(list[str]) - (str,). Если аргумент типа у list не ровно один, это неподдерживаемая аннотация. Простые типы сравнивай через is: annotation is int, поэтому для схемы порядок проверок не важен. bool - подкласс int, и это важно в fits: isinstance(True, int) истинно, поэтому сначала отдельно разбери значение-bool, иначе True пройдёт как 1 и для int, и для float, ведь int подходит к float.",
+          "Для call пригодится signature.bind(**arguments): он раскладывает аргументы, как настоящий вызов, и бросает TypeError для пропущенного или лишнего аргумента. Поймай его и брось ToolError через raise ... from error. Потом пройди по bound.arguments, проверь каждое значение через fits и только после этого вызови func(**bound.arguments): так каждый аргумент дойдёт до функции по имени, а значения по умолчанию она подставит сама."
+        ],
+        "en": [
+          "inspect.signature(func).parameters is an ordered read-only mapping: parameter name -> Parameter object, in the order of the signature. Every Parameter has annotation, default and kind. A parameter without a default value is recognized by param.default is param.empty, and one without an annotation by param.annotation is param.empty. Only POSITIONAL_OR_KEYWORD and KEYWORD_ONLY can be passed by name. inspect.signature(func, annotation_format=Format.FORWARDREF) evaluates the annotations at the moment of the call: a name defined after def is already found, and a name that does not exist gets a ForwardRef instead of a NameError. The docstring without indentation is given by inspect.getdoc(func).",
+          "list[str] is not a class, but an alias: typing.get_origin(list[str]) equals list, and typing.get_args(list[str]) is (str,). If list does not have exactly one type argument, the annotation is unsupported. Compare simple types through is: annotation is int, so for the schema the order of the checks does not matter. bool is a subclass of int, and that matters in fits: isinstance(True, int) is true, so first handle a bool value separately, otherwise True passes as 1 both for int and for float, since int fits float.",
+          "For call, signature.bind(**arguments) is useful: it distributes the arguments like a real call and raises TypeError for a missing or extra argument. Catch it and raise ToolError through raise ... from error. Then go over bound.arguments, check every value through fits, and only after that call func(**bound.arguments): so every argument reaches the function by name, and it fills in the default values itself."
+        ],
+        "fi": [
+          "inspect.signature(func).parameters on järjestetty vain luettava kuvaus: parametrin nimi -> Parameter-olio, allekirjoituksen järjestyksessä. Jokaisella Parameter-oliolla on annotation, default ja kind. Parametrin, jolla ei ole oletusarvoa, tunnistaa ehdosta param.default is param.empty, ja parametrin ilman annotaatiota ehdosta param.annotation is param.empty. Nimellä voi välittää vain lajit POSITIONAL_OR_KEYWORD ja KEYWORD_ONLY. inspect.signature(func, annotation_format=Format.FORWARDREF) laskee annotaatiot kutsuhetkellä: def-rivin jälkeen määritelty nimi löytyy jo, ja nimestä, jota ei ole, tulee ForwardRef eikä NameError. Dokumenttimerkkijonon ilman sisennyksiä antaa inspect.getdoc(func).",
+          "list[str] ei ole luokka vaan alias: typing.get_origin(list[str]) on list, ja typing.get_args(list[str]) on (str,). Jos listalla ei ole täsmälleen yhtä tyyppiargumenttia, annotaatiota ei tueta. Vertaa yksinkertaisia tyyppejä is-operaattorilla: annotation is int, joten skeemassa tarkistusten järjestyksellä ei ole väliä. bool on int-luokan aliluokka, ja sillä on väliä fits-funktiossa: isinstance(True, int) on tosi, joten käsittele bool-arvo ensin erikseen, muuten True menee läpi lukuna 1 sekä intille että floatille, koska int sopii floatille.",
+          "call-metodissa on hyötyä kutsusta signature.bind(**arguments): se jakaa argumentit kuten oikea kutsu ja nostaa TypeError-poikkeuksen puuttuvalle tai ylimääräiselle argumentille. Nappaa se ja nosta ToolError lauseella raise ... from error. Käy sitten läpi bound.arguments, tarkista jokainen arvo fits-funktiolla ja kutsu vasta sen jälkeen func(**bound.arguments): näin jokainen argumentti tulee funktiolle nimellä, ja oletusarvot se asettaa itse."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "stderr-logging",
+      "module": "mcp-servers",
+      "kind": "pytest",
+      "dir": "course/mcp-servers/stderr-logging",
+      "workdir": "stderr-logging",
+      "boss": false,
+      "hasScaffold": false,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Лог в stderr",
+        "en": "Log to stderr",
+        "fi": "Loki stderr-virtaan"
+      },
+      "hints": {
+        "ru": [
+          "Какой поток читает MCP-клиент? stdout у сервера - канал протокола, поэтому обычный print(message) тест test_report_writes_to_stderr не пропустит.",
+          "У print() есть именованный аргумент file: он задаёт, куда писать. Поток ошибок лежит в модуле sys.",
+          "Готовая запись: print(message, file=sys.stderr) и import sys в начале файла. Через sys.stderr.write перевод строки дописывают сами: sys.stderr.write(message + \"\\n\")."
+        ],
+        "en": [
+          "Which stream does the MCP client read? The stdout of the server is the protocol channel, so a plain print(message) does not pass the test test_report_writes_to_stderr.",
+          "print() has the keyword argument file: it sets where to write. The error stream is in the module sys.",
+          "The ready line: print(message, file=sys.stderr) and import sys at the start of the file. With sys.stderr.write you add the newline yourself: sys.stderr.write(message + \"\\n\")."
+        ],
+        "fi": [
+          "Mitä virtaa MCP-asiakas lukee? Palvelimen stdout on protokollan kanava, joten tavallinen print(message) ei läpäise testiä test_report_writes_to_stderr.",
+          "Funktiolla print() on nimetty argumentti file: se kertoo, minne kirjoitetaan. Virhevirta löytyy moduulista sys.",
+          "Valmis kirjoitusasu: print(message, file=sys.stderr) ja tiedoston alkuun import sys. Kun käytät sys.stderr.write-kutsua, rivinvaihto lisätään itse: sys.stderr.write(message + \"\\n\")."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "boss-mcp-tools",
+      "module": "mcp-servers",
+      "kind": "mcp-server",
+      "dir": "course/mcp-servers/boss-mcp-tools",
+      "workdir": "devkit",
+      "boss": true,
+      "hasScaffold": true,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Первый инструмент",
+        "en": "The first tool",
+        "fi": "Ensimmäinen työkalu"
+      },
+      "hints": {
+        "ru": [
+          "В TS SDK инструмент описывают явно: server.registerTool(\"log_levels\", { description: \"...\", inputSchema: { text: z.string() } }, async ({ text }) => ({ content: [{ type: \"text\", text: JSON.stringify(countLevels(text)) }] })) - схему аргументов задаёт zod, а ответ ты собираешь сам. В Python @server.tool() читает саму функцию: имя инструмента - имя def, описание - докстрока, схема аргументов строится из аннотаций параметров (text: str даёт обязательное строковое поле text), схема результата - из аннотации -> dict[str, int]. Ответ SDK собирает из возвращённого значения. В примере на TS обработчик кладёт в content[0].text только сериализованный JSON, и клиенту приходится разбирать строку. Python SDK с аннотацией -> dict[str, int] тоже кладёт JSON-текст в content[0].text, но ещё и заполняет structuredContent самим объектом, например {\"DEBUG\": 0, \"INFO\": 0, \"WARN\": 0, \"ERROR\": 1}, так что клиент читает его без повторного разбора. Скобки обязательны: @server.tool без () бросает TypeError с подсказкой Use @tool() instead of @tool. Декоратор возвращает ту же функцию, так что log_levels(\"...\") можно вызвать прямо из Python и посмотреть результат без клиента.",
+          "Заготовка уже запускает сервер: server.run() без аргументов говорит по stdio. if __name__ == \"__main__\": - аналог require.main === module в CommonJS: блок выполняется, только когда модуль запущен как программа (python -m devkit.server), а не импортирован. python -m ищет пакет devkit от текущей папки, поэтому сервер запускают из work/devkit/, как это делает pycourse check. Если проверка пишет tool-not-found, сервер стартовал, но инструмента с именем log_levels в нём нет: нет декоратора над def или функция названа иначе. Разница видна во время вызова инструмента: в Node с stdio-транспортом console.log пишет прямо в канал протокола и ломает его. В этом Python SDK (mcp 2.3.0) работающий stdio-транспорт направляет дескриптор stdout в stderr, а при выходе возвращает его. Проверка запускает сервер с PYTHONUNBUFFERED=1, поэтому print() внутри инструмента сразу уходит в stderr, а print() при импорте модуля, до server.run(), сразу попадает в канал протокола и ломает его. С обычным pipe stdout буферизуется, и текст попадает туда, куда указывает дескриптор в момент сброса буфера, а не вызова print(). Пиши отладку через print(..., file=sys.stderr) - это console.error.",
+          "Не считай уровни заново: count_levels(text) из devkit.logs уже возвращает все четыре ключа DEBUG, INFO, WARN и ERROR, а нули у уровней без записей. Клиент сравнивает JSON-объект целиком, и отсутствующий ключ - не то же, что ключ со значением 0. Counter здесь подводит: Counter()[\"ERROR\"] даёт 0, но dict(Counter(...)) и JSON содержат только встреченные уровни. Если нужен свой словарь, начинай с dict.fromkeys(LEVELS, 0), как в count_levels."
+        ],
+        "en": [
+          "In the TS SDK a tool is described explicitly: server.registerTool(\"log_levels\", { description: \"...\", inputSchema: { text: z.string() } }, async ({ text }) => ({ content: [{ type: \"text\", text: JSON.stringify(countLevels(text)) }] })) - the argument schema is set by zod, and you build the response yourself. In Python @server.tool() reads the function itself: the tool name is the function name, the description is the docstring, the argument schema is built from the parameter annotations (text: str gives the required string field text), the result schema from the annotation -> dict[str, int]. The SDK builds the response from the returned value. In the TS example the handler puts only serialized JSON into content[0].text, and the client has to parse the string. The Python SDK with the annotation -> dict[str, int] also puts JSON text into content[0].text, but it also fills structuredContent with the object itself, for example {\"DEBUG\": 0, \"INFO\": 0, \"WARN\": 0, \"ERROR\": 1}, so the client reads it without parsing again. The parentheses are required: @server.tool without () raises TypeError with the hint Use @tool() instead of @tool. The decorator returns the same function, so you can call log_levels(\"...\") directly from Python and see the result without a client.",
+          "The scaffold already starts the server: server.run() without arguments talks over stdio. if __name__ == \"__main__\": is the equivalent of require.main === module in CommonJS: the block runs only when the module is started as a program (python -m devkit.server), not imported. python -m looks for the package devkit from the current folder, so the server is started from work/devkit/, as pycourse check does. If the check says tool-not-found, the server started, but it has no tool named log_levels: there is no decorator above the def, or the function has another name. The difference shows during a tool call: in Node with the stdio transport console.log writes straight into the protocol channel and breaks it. In this Python SDK (mcp 2.3.0) the running stdio transport points the stdout descriptor to stderr and restores it on exit. The check starts the server with PYTHONUNBUFFERED=1, so print() inside a tool goes to stderr at once, while print() at module import, before server.run(), goes straight into the protocol channel and breaks it. With an ordinary pipe stdout is buffered, and the text goes where the descriptor points at the moment the buffer is flushed, not at the moment of the print() call. Write debugging with print(..., file=sys.stderr) - this is console.error.",
+          "Do not count the levels again: count_levels(text) from devkit.logs already returns all four keys DEBUG, INFO, WARN and ERROR, with zeros for levels without entries. The client compares the whole JSON object, and a missing key is not the same as a key with the value 0. Counter lets you down here: Counter()[\"ERROR\"] gives 0, but dict(Counter(...)) and the JSON contain only the levels that occurred. If you need your own dictionary, start with dict.fromkeys(LEVELS, 0), as in count_levels."
+        ],
+        "fi": [
+          "TS SDK:ssa työkalu kuvataan erikseen: server.registerTool(\"log_levels\", { description: \"...\", inputSchema: { text: z.string() } }, async ({ text }) => ({ content: [{ type: \"text\", text: JSON.stringify(countLevels(text)) }] })) - argumenttien skeeman antaa zod, ja vastauksen kokoat itse. Pythonissa @server.tool() lukee itse funktion: työkalun nimi on funktion nimi eli def-sanan jälkeinen nimi, kuvaus on dokumenttimerkkijono, argumenttien skeema rakennetaan parametrien annotaatioista (text: str antaa pakollisen merkkijonokentän text), tuloksen skeema annotaatiosta -> dict[str, int]. Vastauksen SDK kokoaa palautetusta arvosta. TS-esimerkissä käsittelijä laittaa kenttään content[0].text vain sarjallistetun JSONin, ja asiakkaan pitää jäsentää merkkijono. Python SDK laittaa annotaatiolla -> dict[str, int] myös JSON-tekstin kenttään content[0].text, mutta täyttää lisäksi structuredContent-kentän itse oliolla, esimerkiksi {\"DEBUG\": 0, \"INFO\": 0, \"WARN\": 0, \"ERROR\": 1}, joten asiakas lukee sen jäsentämättä uudelleen. Sulkeet ovat pakolliset: @server.tool ilman ()-merkkejä nostaa TypeError-poikkeuksen vihjeellä Use @tool() instead of @tool. Dekoraattori palauttaa saman funktion, joten voit kutsua log_levels(\"...\") suoraan Pythonista ja nähdä tuloksen ilman asiakasta.",
+          "Runko käynnistää jo palvelimen: server.run() ilman argumentteja puhuu stdion kautta. if __name__ == \"__main__\": vastaa CommonJS:n ehtoa require.main === module: lohko suoritetaan vain, kun moduuli käynnistetään ohjelmana (python -m devkit.server), ei kun se tuodaan. python -m etsii pakettia devkit nykyisestä kansiosta, joten palvelin käynnistetään kansiosta work/devkit/, kuten pycourse check tekee. Jos tarkistus kertoo tool-not-found, palvelin käynnistyi, mutta siinä ei ole työkalua nimeltä log_levels: def-rivin yläpuolelta puuttuu dekoraattori tai funktiolla on eri nimi. Ero näkyy työkalun kutsun aikana: Nodessa stdio-siirtokerroksen kanssa console.log kirjoittaa suoraan protokollan kanavaan ja rikkoo sen. Tässä Python SDK:ssa (mcp 2.3.0) käynnissä oleva stdio-siirtokerros ohjaa stdout-kuvaajan stderr-virtaan ja palauttaa sen lopetettaessa. Tarkistus käynnistää palvelimen muuttujalla PYTHONUNBUFFERED=1, joten print() työkalun sisällä menee heti stderr-virtaan, mutta print() moduulin tuonnin aikana, ennen kutsua server.run(), menee heti protokollan kanavaan ja rikkoo sen. Tavallisella putkella stdout puskuroidaan, ja teksti menee sinne, minne kuvaaja osoittaa puskurin tyhjennyshetkellä, ei print()-kutsun hetkellä. Kirjoita virheenjäljitys kutsulla print(..., file=sys.stderr) - se on console.error.",
+          "Älä laske tasoja uudelleen: count_levels(text) moduulista devkit.logs palauttaa jo kaikki neljä avainta DEBUG, INFO, WARN ja ERROR, ja tasoille, joilla ei ole merkintöjä, nollat. Asiakas vertaa koko JSON-oliota, eikä puuttuva avain ole sama kuin avain arvolla 0. Counter pettää tässä: Counter()[\"ERROR\"] antaa 0, mutta dict(Counter(...)) ja JSON sisältävät vain tasot, jotka esiintyivät. Jos tarvitset oman sanakirjan, aloita kutsulla dict.fromkeys(LEVELS, 0), kuten count_levels tekee."
+        ]
+      },
+      "mcp": {
+        "command": [
+          "python",
+          "-m",
+          "devkit.server"
+        ],
+        "tool": "log_levels",
+        "startTimeoutSeconds": 20
+      }
+    },
+    {
+      "id": "read-entry-points",
+      "module": "toolkit-finale",
+      "kind": "pytest",
+      "dir": "course/toolkit-finale/read-entry-points",
+      "workdir": "read-entry-points",
+      "boss": false,
+      "hasScaffold": false,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Точки входа из pyproject.toml",
+        "en": "Entry points from pyproject.toml",
+        "fi": "Käynnistyskohdat tiedostosta pyproject.toml"
+      },
+      "hints": {
+        "ru": [
+          "Заголовок [project.scripts] - это словарь scripts внутри словаря project: data[\"project\"][\"scripts\"].",
+          "Квадратные скобки у dict бросают KeyError, если таблицы нет. Читай по цепочке get с пустым словарём по умолчанию, как в мини-редакторе урока про pyproject.toml."
+        ],
+        "en": [
+          "The header [project.scripts] is the dictionary scripts inside the dictionary project: data[\"project\"][\"scripts\"].",
+          "Square brackets on a dict raise KeyError if the table is missing. Chain get calls with an empty dictionary as the default, as in the mini-editor of the lesson about pyproject.toml."
+        ],
+        "fi": [
+          "Otsikko [project.scripts] on sanakirja scripts sanakirjan project sisällä: data[\"project\"][\"scripts\"].",
+          "dictin hakasulkeet nostavat KeyError-poikkeuksen, jos taulukkoa ei ole. Lue get-kutsujen ketjulla ja tyhjällä sanakirjalla oletusarvona, kuten pyproject.toml-oppitunnin minieditorissa."
+        ]
+      },
+      "mcp": null
+    },
+    {
+      "id": "boss-devkit-final",
+      "module": "toolkit-finale",
+      "kind": "mcp-server",
+      "dir": "course/toolkit-finale/boss-devkit-final",
+      "workdir": "devkit",
+      "boss": true,
+      "hasScaffold": true,
+      "readmes": [
+        "ru",
+        "en",
+        "fi"
+      ],
+      "titles": {
+        "ru": "Весь набор",
+        "en": "The whole kit",
+        "fi": "Koko paketti"
+      },
+      "hints": {
+        "ru": [
+          "pyproject.toml - примерно то же, что package.json: name и version - те же поля, requires-python похож на engines.node, а [project.scripts] - на bin. Разница в bin: там путь к файлу, а здесь строка \"модуль:функция\", и команда вызывает эту функцию без аргументов, поэтому у main() в devkit.server нет параметров. Заголовок [tool.devkit.server] в TOML создаёт вложенные таблицы tool -> devkit -> server; таблица [tool] отведена под настройки инструментов, как отдельные ключи вроде eslintConfig в package.json. Строки в TOML пишут в двойных кавычках или в одинарных ('a' - строка без escape-последовательностей), список - [\"a\", \"b\"]. Сверить файл можно так: with open(\"pyproject.toml\", \"rb\") as file: data = tomllib.load(file). tomllib только читает TOML и требует файл в двоичном режиме, с \"r\" он бросает TypeError.",
+          "Имя инструмента - имя функции, поэтому def top_services в server.py совпадает с top_services из devkit.logs. В JS повторное объявление имени, уже занятого импортом, - SyntaxError (Identifier has already been declared). В Python def молча перепривязывает имя: после from devkit.logs import top_services и def top_services(...) вызов top_services внутри инструмента вызывает сам инструмент, и всё кончается RecursionError. Импортируй модуль целиком (from devkit import logs, потом logs.top_services(...)) или под другим именем (import ... as ...).",
+          "logs.top_services возвращает пары (сервис, число), а инструмент объявлен как -> list[str], поэтому возьми из каждой пары только имя: [service for service, _ in ...]. SDK проверяет результат по аннотации (pydantic): пара вместо строки не проходит проверку, и клиент получает ответ с isError вместо списка. Передай limit дальше как есть: всё ограничение делает top_services шага 3. Для repo_summary аргумент - JSON-текст: json.loads(repos_json), потом те же проверки, что в load_repos, и summarize_repos. Разница с JSON.parse в JS видна на больших числах: json.loads отдаёт целое число как точный int, и \"stars\": 9007199254740993 остаётся 9007199254740993, а обычный JSON.parse в Node.js даёт 9007199254740992, потому что number в JS - число с плавающей точкой. Если инструмент бросает обычное исключение, клиент получает ответ с isError и текстом Error executing tool ИМЯ, без сообщения исключения, поэтому при отладке сначала вызови функцию прямо из Python: декоратор возвращает её саму."
+        ],
+        "en": [
+          "pyproject.toml is roughly the same as package.json: name and version are the same fields, requires-python is like engines.node, and [project.scripts] is like bin. The difference in bin: there it is a path to a file, and here it is a string \"module:function\", and the command calls this function without arguments, so main() in devkit.server has no parameters. The header [tool.devkit.server] in TOML creates the nested tables tool -> devkit -> server; the table [tool] is reserved for tool settings, like separate keys such as eslintConfig in package.json. Strings in TOML are written in double quotes or in single quotes ('a' is a string without escape sequences), a list is [\"a\", \"b\"]. You can check the file like this: with open(\"pyproject.toml\", \"rb\") as file: data = tomllib.load(file). tomllib only reads TOML and needs the file in binary mode, with \"r\" it raises TypeError.",
+          "The tool name is the function name, so def top_services in server.py matches top_services from devkit.logs. In JS declaring again a name already taken by an import is a SyntaxError (Identifier has already been declared). In Python def silently rebinds the name: after from devkit.logs import top_services and def top_services(...) the call of top_services inside the tool calls the tool itself, and it all ends with RecursionError. Import the whole module (from devkit import logs, then logs.top_services(...)) or under another name (import ... as ...).",
+          "logs.top_services returns pairs (service, number), and the tool is declared as -> list[str], so take only the name from each pair: [service for service, _ in ...]. The SDK checks the result against the annotation (pydantic): a pair instead of a string fails the check, and the client gets an answer with isError instead of a list. Pass limit on as it is: top_services of step 3 does all the limiting. For repo_summary the argument is JSON text: json.loads(repos_json), then the same checks as in load_repos, and summarize_repos. The difference from JSON.parse in JS shows on big numbers: json.loads gives an integer as an exact int, and \"stars\": 9007199254740993 stays 9007199254740993, while a plain JSON.parse in Node.js gives 9007199254740992, because number in JS is a floating point number. If a tool raises a plain exception, the client gets an answer with isError and the text Error executing tool NAME, without the exception message, so when debugging, first call the function directly from Python: the decorator returns the function itself."
+        ],
+        "fi": [
+          "pyproject.toml on suunnilleen sama kuin package.json: name ja version ovat samat kentät, requires-python muistuttaa kenttää engines.node, ja [project.scripts] kenttää bin. Ero kentässä bin: siellä on polku tiedostoon, täällä merkkijono \"moduuli:funktio\", ja komento kutsuu tätä funktiota ilman argumentteja, joten devkit.serverin main()-funktiolla ei ole parametreja. Otsikko [tool.devkit.server] luo TOMLissa sisäkkäiset taulukot tool -> devkit -> server; taulukko [tool] on varattu työkalujen asetuksille, kuten erilliset avaimet, esimerkiksi eslintConfig, tiedostossa package.json. TOMLin merkkijonot kirjoitetaan lainausmerkkeihin tai heittomerkkeihin ('a' on merkkijono ilman escape-sekvenssejä), lista on [\"a\", \"b\"]. Tiedoston voi tarkistaa näin: with open(\"pyproject.toml\", \"rb\") as file: data = tomllib.load(file). tomllib vain lukee TOMLia ja vaatii tiedoston binääritilassa, tilalla \"r\" se nostaa TypeError-poikkeuksen.",
+          "Työkalun nimi on funktion nimi, joten def top_services tiedostossa server.py on sama nimi kuin top_services moduulista devkit.logs. JS:ssä tuonnin jo varaaman nimen uusi esittely on SyntaxError (Identifier has already been declared). Pythonissa def sitoo nimen hiljaa uudelleen: rivien from devkit.logs import top_services ja def top_services(...) jälkeen työkalun sisäinen top_services-kutsu kutsuu työkalua itseään, ja kaikki päättyy virheeseen RecursionError. Tuo koko moduuli (from devkit import logs, sitten logs.top_services(...)) tai toisella nimellä (import ... as ...).",
+          "logs.top_services palauttaa parit (palvelu, luku), ja työkalu on esitelty muodossa -> list[str], joten ota jokaisesta parista vain nimi: [service for service, _ in ...]. SDK tarkistaa tuloksen annotaatiota vasten (pydantic): pari merkkijonon sijaan ei läpäise tarkistusta, ja asiakas saa listan sijaan vastauksen, jossa on isError. Välitä limit eteenpäin sellaisenaan: kaiken rajaamisen tekee vaiheen 3 top_services. Funktiolle repo_summary argumentti on JSON-tekstiä: json.loads(repos_json), sitten samat tarkistukset kuin funktiossa load_repos, ja summarize_repos. Ero JS:n JSON.parse-funktioon näkyy suurilla luvuilla: json.loads antaa kokonaisluvun tarkkana int-arvona, ja \"stars\": 9007199254740993 pysyy arvona 9007199254740993, kun taas tavallinen JSON.parse Node.js:ssä antaa 9007199254740992, koska number on JS:ssä liukuluku. Jos työkalu nostaa tavallisen poikkeuksen, asiakas saa vastauksen, jossa on isError ja teksti Error executing tool NIMI ilman poikkeuksen viestiä, joten kutsu vianetsinnässä ensin funktiota suoraan Pythonista: dekoraattori palauttaa sen itsensä."
+        ]
+      },
+      "mcp": {
+        "command": [
+          "python",
+          "-m",
+          "devkit.server"
+        ],
+        "tool": "repo_summary",
+        "startTimeoutSeconds": 20
+      }
+    }
+  ]
+}

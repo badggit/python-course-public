@@ -1,0 +1,47 @@
+{
+  "repos": [
+    {
+      "name": "alert-router",
+      "language": "Rust",
+      "stars": 7,
+      "archived": false,
+      "topics": ["alerts"],
+      "description": "маршрутизатор алертов дежурной смены"
+    },
+    {
+      "name": "log-shipper",
+      "language": "Python",
+      "stars": 42,
+      "archived": false,
+      "topics": ["logs", "cli"]
+    },
+    {
+      "name": "old-poller",
+      "language": "Go",
+      "stars": 3,
+      "archived": true,
+      "topics": []
+    },
+    {
+      "name": "metrics-agent",
+      "language": "Python",
+      "stars": 15,
+      "archived": false,
+      "topics": ["metrics", "агент"]
+    },
+    {
+      "name": "legacy-cron",
+      "language": "Python",
+      "stars": 0,
+      "archived": true,
+      "topics": ["cron"]
+    },
+    {
+      "name": "status-board",
+      "language": "TypeScript",
+      "stars": 9,
+      "archived": false,
+      "topics": []
+    }
+  ]
+}

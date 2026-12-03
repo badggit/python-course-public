@@ -1,0 +1,12 @@
+[project]
+name = "devkit"
+version = "1.0.0"
+requires-python = ">=3.15"
+description = "Log and repository tools of the platform team."
+
+[tool.devkit.server]
+tools = ["log_levels", "service_summary", "top_services", "repo_summary"]
+
+[project.scripts]
+devkit = "devkit.cli:main"
+devkit-server = "devkit.server:main"

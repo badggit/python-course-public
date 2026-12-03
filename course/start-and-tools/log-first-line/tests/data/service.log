@@ -1,0 +1,6 @@
+
+   
+	
+  2026-01-05 09:00:01 INFO api request served in 12 ms  
+2026-01-05 09:00:02 WARN api slow response from billing
+2026-01-05 09:00:03 ERROR auth token check failed

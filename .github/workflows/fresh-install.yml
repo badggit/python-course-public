@@ -1,0 +1,104 @@
+# Weekly proof that a fresh clone of the public kit installs and checks exercises on Linux and macOS.
+name: Fresh install
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fresh-install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      # actions/checkout v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      # astral-sh/setup-uv v10.3.3
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        with:
+          version: "0.13.1"
+          enable-cache: false
+
+      - name: Install
+        run: uv sync --locked
+
+      - name: Doctor
+        run: uv run pycourse doctor
+
+      - name: Lint
+        run: uv run ruff check src
+
+      - name: Typecheck
+        run: uv run pyright src
+
+      # No reference solutions ship in the public kit, so untouched starters must fail with a
+      # known reason: any other exit code or reason means the checker itself is broken.
+      - name: Starter verdicts
+        shell: bash
+        run: |
+          set -euo pipefail
+          expect_verdict() {
+            local id="$1" reason="$2" output code
+            uv run pycourse start "$id"
+            set +e
+            output="$(uv run pycourse check "$id" --offline 2>&1)"
+            code=$?
+            set -e
+            printf '%s\n' "$output"
+            if [ "$code" -ne 1 ]; then
+              echo "check $id exited with $code, expected 1"
+              exit 1
+            fi
+            if ! printf '%s\n' "$output" | grep -qxF "$reason"; then
+              echo "check $id did not print '$reason'"
+              exit 1
+            fi
+          }
+          pytest_id="$(uv run python -c 'import json; print(next(e["id"] for e in json.load(open("course/index.json"))["exercises"] if e["kind"] == "pytest"))')"
+          boss_id="$(uv run python -c 'import json; print(next(e["id"] for e in json.load(open("course/index.json"))["exercises"] if e["kind"] == "mcp-server"))')"
+          expect_verdict "$pytest_id" "reason: tests-failed"
+          expect_verdict "$boss_id" "reason: tool-not-found"
+
+  # One job after the whole matrix, so a failure on both systems still gives one issue:
+  # a new one when none is open, otherwise a comment on the open one.
+  notify:
+    needs: fresh-install
+    if: failure()
+    runs-on: ubuntu-latest
+    # Two failing runs (scheduled and manual) must not both look for the issue before
+    # either creates it, so notify jobs run one at a time; a running one is never
+    # cancelled. GitHub keeps only the newest waiting job, which is enough here: a
+    # replaced one would only have added a comment.
+    concurrency:
+      group: fresh-install-notify
+      cancel-in-progress: false
+    permissions:
+      issues: write
+    steps:
+      - name: Report failure
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          title="Fresh install check failed"
+          body="Fresh install check failed on at least one system: $RUN_URL"
+          # A plain listing, not --search: the search index can lag behind an issue
+          # that the previous notify job created seconds ago.
+          number="$(gh issue list --state open --limit 500 --json number,title --jq "[.[] | select(.title == \"$title\")][0].number // empty")"
+          if [ -z "$number" ]; then
+            gh issue create --title "$title" --body "$body"
+          else
+            gh issue comment "$number" --body "$body"
+          fi

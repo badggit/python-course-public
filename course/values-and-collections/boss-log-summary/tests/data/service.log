@@ -1,0 +1,13 @@
+# devkit sample: one morning of four services
+2026-01-05 09:00:01 INFO api request served in 12 ms
+2026-01-05 09:00:02 DEBUG api cache lookup for key user-17
+2026-01-05 09:00:03 WARN billing retry 1 of 3 for invoice 2041
+
+2026-01-05 09:00:04 ERROR billing payment gateway timed out after 30 s
+2026-01-05 09:00:05 INFO auth token refreshed
+2026-01-05 09:00:06 info auth lower-case level is not a level
+2026-01-05 09:00:07 TRACE cron unknown level, so cron is not a service here
+2026-01-05 09:00:08 INFO worker
+    2026-01-05 09:00:09 INFO worker job 88 finished in 340 ms
+2026-01-05 09:00:10 ERROR api upstream returned 502
+2026-01-05 09:00:11 INFO api request served in 9 ms

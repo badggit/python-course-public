@@ -1,0 +1,24 @@
+[
+  {
+    "name": "active-by-language",
+    "arguments": {
+      "repos_json": "{\"repos\": [{\"name\": \"log-shipper\", \"language\": \"Python\", \"stars\": 42, \"archived\": false, \"topics\": [\"logs\", \"cli\"]}, {\"name\": \"status-page\", \"language\": \"TypeScript\", \"stars\": 17, \"archived\": false, \"topics\": [\"web\"]}, {\"name\": \"metrics-agent\", \"language\": \"Go\", \"stars\": 8, \"archived\": false, \"topics\": []}, {\"name\": \"old-dashboard\", \"language\": \"TypeScript\", \"stars\": 3, \"archived\": true, \"topics\": [\"web\"]}, {\"name\": \"alert-router\", \"language\": \"Python\", \"stars\": 0, \"archived\": false, \"topics\": [\"alerts\"], \"owner\": \"ops-team\"}, {\"name\": \"legacy-cron\", \"language\": \"Perl\", \"stars\": 1, \"archived\": true, \"topics\": []}]}"
+    },
+    "expect": {
+      "json": {
+        "Go": 1,
+        "Python": 2,
+        "TypeScript": 1
+      }
+    }
+  },
+  {
+    "name": "all-archived",
+    "arguments": {
+      "repos_json": "{\"repos\": [{\"name\": \"old-dashboard\", \"language\": \"TypeScript\", \"stars\": 3, \"archived\": true, \"topics\": [\"web\"]}, {\"name\": \"legacy-cron\", \"language\": \"Perl\", \"stars\": 1, \"archived\": true, \"topics\": []}]}"
+    },
+    "expect": {
+      "json": {}
+    }
+  }
+]

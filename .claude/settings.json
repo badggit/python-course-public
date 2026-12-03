@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv run pycourse tutor-consent)",
+      "Bash(uv run pycourse where *)",
+      "Bash(uv run pycourse status --tutor)",
+      "Bash(uv run pycourse hint * --mark-only)"
+    ],
+    "deny": [
+      "Bash(uv run pycourse tutor-consent --accept*)",
+      "Bash(uv run pycourse --lang * tutor-consent --accept*)",
+      "Bash(uv run * pycourse tutor-consent --accept*)",
+      "Bash(uv run *tutor-consent --accept*)",
+      "Bash(uv run pycourse link*)",
+      "Bash(uv run pycourse --lang * link*)",
+      "Bash(uv run * pycourse link*)",
+      "Bash(uv run * link*)",
+      "Bash(uv run pycourse unlink*)",
+      "Bash(uv run pycourse --lang * unlink*)",
+      "Bash(uv run * pycourse unlink*)",
+      "Bash(uv run * unlink*)",
+      "Bash(uv run pycourse repair-state*)",
+      "Bash(uv run pycourse --lang * repair-state*)",
+      "Bash(uv run * pycourse repair-state*)",
+      "Bash(uv run * repair-state*)",
+      "Read(~/.config/python-course/**)",
+      "Edit(~/.config/python-course/**)",
+      "Read(**/.env*)",
+      "Edit(**/.env*)",
+      "Read(**/device-key*)",
+      "Edit(**/device-key*)"
+    ]
+  }
+}
